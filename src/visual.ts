@@ -1,10 +1,11 @@
 import type { Page } from '@playwright/test';
 import { join } from 'node:path';
 import { writeFile } from 'node:fs/promises';
-import { requestJson } from './agents.js';
+import { type Provider } from './provider.js';
+import { requestJson, ProviderError } from './agent-session.js';
 import type { Report } from './results.js';
 
-export type VisualMode = 'local' | 'codex';
+export type VisualMode = 'local' | Provider;
 
 export async function capture(page: Page, directory: string, flow: string, round: string) {
   await page.evaluate(async () => { await document.fonts.ready; });
@@ -130,7 +131,7 @@ export type VisualReport = {
 
 export async function reviewImages(report: Report, directory: string, timeout: number) {
   const visual = report.visual;
-  if (!visual || visual.mode !== 'codex') return;
+  if (!visual || visual.mode === 'local') return;
   const frames = visual.frames;
   if (!frames.length || timeout < 1000) {
     visual.limitation = 'No captures or visual review budget available';
@@ -147,9 +148,9 @@ export async function reviewImages(report: Report, directory: string, timeout: n
     JSON.stringify(frames.map(({ flow, width, height }, index) => ({ index, flow, width, height }))),
   ].join('\n');
   try {
-    const result = await requestJson(prompt, schema, timeout, frames.map(frame => join(directory, frame.file)));
+    const result = await requestJson(visual.mode, prompt, schema, timeout, frames.map(frame => join(directory, frame.file)));
     visual.ratings = validateRatings(result.ratings, frames);
-  } catch {
-    visual.limitation = 'Visual reviewer unavailable or invalid image references';
+  } catch (error) {
+    visual.limitation = error instanceof ProviderError ? error.message : 'Visual reviewer unavailable or invalid image references';
   }
 }

@@ -1,3 +1,4 @@
+import { providerName, type Provider } from './provider.js';
 import { asRecord, type Round } from './project.js';
 
 export type Evidence = {
@@ -87,6 +88,7 @@ export type Report = ReturnType<typeof summarize> & {
   visual?: import('./visual.js').VisualReport;
   evaluation?: ReturnType<typeof import('./evaluation.js').evaluate>;
   review?: import('./evaluation.js').Review;
+  provider?: Provider;
   agents?: import('./agents.js').Agent[];
   map?: import('./mapper.js').Inventory;
   workers?: number;
@@ -117,7 +119,7 @@ export function markdown(report: Report) {
     }
   }
   if (report.agents?.length) {
-    lines.push('', '## Codex specialists', '');
+    lines.push('', '## ' + providerName(report.provider ?? 'codex') + ' specialists', '');
     for (const agent of report.agents) {
       lines.push('- ' + agent.specialist + ' · ' + (agent.blocker ??
         agent.selected.map(item => item.flow + '/' + item.check).join(', ')));
@@ -134,7 +136,7 @@ export function markdown(report: Report) {
     }
   }
   if (report.visual) {
-    lines.push('', '## Visual evidence', '');
+    lines.push('', '## Visual evidence', '', 'Review mode · ' + (report.visual.mode === 'local' ? 'Local' : providerName(report.visual.mode)), '');
     if (report.visual.limitation) lines.push(report.visual.limitation, '');
     for (const frame of report.visual.frames) {
       lines.push('- [' + frame.file + '](' + frame.file + ') · ' + frame.width + '×' + frame.height +
@@ -156,7 +158,7 @@ export function markdown(report: Report) {
     }
   }
   if (report.review) {
-    lines.push('', '## Independent Codex evidence review', '', report.review.verdict + ' · ' + report.review.reason,
+    lines.push('', '## Independent ' + providerName(report.provider ?? 'codex') + ' evidence review', '', report.review.verdict + ' · ' + report.review.reason,
       '', ...report.review.evidence.map(id => '- ' + id));
   }
   for (const stage of report.stages) {

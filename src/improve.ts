@@ -68,7 +68,7 @@ async function audit(root: string, limits: Limits, remaining: number, candidate?
   const id = randomUUID();
   const directory = await createDirectory(process.cwd(), id);
   const checkpoint = (r: Report) => save(directory, 'report.json', JSON.stringify(r, null, 2));
-  const report = await adaptive(root, id, 'ultra', limits.workers, false, checkpoint,
+  const report = await adaptive(root, id, 'ultra', limits.workers, undefined, checkpoint,
     { directory, mode: 'local', candidate, timeoutMs: Math.max(1, Math.floor(remaining)) });
   const complete = report.tested === report.total && !report.expired &&
     !report.visual?.limitation && !report.stages.some(s => s.limitation);

@@ -1,9 +1,6 @@
-import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { providerName, type Provider } from './provider.js';
+import { requestJson, ProviderError } from './agent-session.js';
 import type { Inventory } from './mapper.js';
-import { stopTree } from './execute.js';
 
 type Check = 'title' | 'heading-visible' | 'anchor-visible' | 'range-keyboard' | 'addon-total' | 'control-labels';
 type Job = { flow: string; options: Check[]; risk: number; counts: Record<string, number> };
@@ -83,7 +80,7 @@ const schema = {
   } } },
 };
 
-async function consult(jobs: Job[]): Promise<Agent> {
+async function consult(jobs: Job[], provider: Provider): Promise<Agent> {
   const roles = new Set(jobs.map(job => job.flow.split('-').at(-1)));
   const specialist = [...roles].join('+');
   const agent: Agent = { specialist, assigned: jobs.map(job => job.flow), selected: [] };
@@ -98,47 +95,16 @@ async function consult(jobs: Job[]): Promise<Agent> {
       'select=-1 leaves defaults, or use a zero-based select index below selects to switch its option before combining boxes. Prefer one default and one changed configuration.',
       JSON.stringify(jobs),
     ].join('\n');
-    const result = await requestJson(prompt, schema, 90000);
+    const result = await requestJson(provider, prompt, schema, 90000);
     const selected = validateSelection(result.selected, jobs);
     agent.scenarios = validateScenarios(result.scenarios, jobs);
     agent.selected = selected;
   } catch (error) {
-    agent.blocker = error instanceof CodexError ? error.message : 'Codex invocation or plan validation failed';
+    agent.blocker = error instanceof ProviderError ? error.message : providerName(provider) + ' plan validation failed';
   }
   return agent;
 }
 
-class CodexError extends Error {}
-
-export async function requestJson(prompt: string, format: object, timeout: number, images: string[] = []): Promise<Record<string, unknown>> {
-  const cwd = await mkdtemp(join(tmpdir(), 'ultra-agent-'));
-  let blocker: string | undefined;
-  try {
-    await writeFile(join(cwd, 'schema.json'), JSON.stringify(format));
-    const child = spawn('codex', ['exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check',
-      ...images.flatMap(file => ['--image', file]),
-      '--sandbox', 'read-only', '--output-schema', 'schema.json', '--output-last-message', 'plan.json', '-'],
-    { cwd, stdio: ['pipe', 'ignore', 'ignore'], windowsHide: true, detached: process.platform !== 'win32' });
-    const timer = setTimeout(() => {
-      blocker = 'Codex session timeout';
-      stopTree(child);
-    }, timeout);
-    const code = await new Promise<number | null>((resolve, reject) => {
-      child.once('error', reject);
-      child.once('close', resolve);
-      child.stdin.once('error', () => {
-        blocker = 'Codex prompt delivery failed';
-        stopTree(child);
-      });
-      child.stdin.end(prompt);
-    }).finally(() => clearTimeout(timer));
-    if (code !== 0 || blocker) throw new CodexError(blocker ?? 'Codex exited with code ' + code);
-    return JSON.parse(await readFile(join(cwd, 'plan.json'), 'utf8'));
-  } finally {
-    await rm(cwd, { recursive: true, force: true });
-  }
-}
-
-export function delegate(map: Inventory, workers: number) {
-  return Promise.all(assignments(map, workers).map(consult));
+export function delegate(map: Inventory, workers: number, provider: Provider) {
+  return Promise.all(assignments(map, workers).map(jobs => consult(jobs, provider)));
 }

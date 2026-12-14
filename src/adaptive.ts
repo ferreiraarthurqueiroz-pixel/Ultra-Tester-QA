@@ -1,3 +1,4 @@
+import { providerName, type Provider } from './provider.js';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { readFile, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -198,7 +199,7 @@ async function check(browser: Browser, root: string, task: Task, stage: Stage, a
   return results;
 }
 
-export async function adaptive(root: string, id: string, mode: string, cap: number, useCodex: boolean,
+export async function adaptive(root: string, id: string, mode: string, cap: number, provider: Provider | undefined,
   save: (report: Report) => Promise<void>, output?: { directory: string; mode: VisualReport['mode'];
     candidate?: { file: string; html: string }; timeoutMs?: number }, live?: Live) {
   const start = performance.now();
@@ -213,7 +214,7 @@ export async function adaptive(root: string, id: string, mode: string, cap: numb
   let agents: Agent[] = [];
   let browser: Browser | undefined;
   function snapshot(): Report {
-    return { id, mode, platform: 'chromium-desktop', map, workers: schedule.workers, agents, visual: visual?.report,
+    return { id, mode, platform: 'chromium-desktop', map, workers: schedule.workers, provider, agents, visual: visual?.report,
       environment: [process.platform, process.arch, process.version, 'Playwright ' + version,
         'Chromium ' + (browser?.version() ?? 'unavailable')].join(' · '),
       stages, durationMs: Math.round(performance.now() - start), ...summarize(stages, flows, expired) };
@@ -248,8 +249,8 @@ export async function adaptive(root: string, id: string, mode: string, cap: numb
         flows: new Set(schedule.tasks.filter(task => task.role === 'render').slice(0, 3).map(task => task.id)) };
       if (map.pages.length > visual.flows.size) visual.report.limitation = 'Capture scope limited to three pages';
     }
-    if (useCodex) {
-      agents = await delegate(map, schedule.workers);
+    if (provider) {
+      agents = await delegate(map, schedule.workers, provider);
       await save(snapshot());
     }
     for (const stage of stages) {
@@ -266,7 +267,7 @@ export async function adaptive(root: string, id: string, mode: string, cap: numb
       await Promise.all(Array.from({ length: schedule.workers }, worker));
       stage.evidence.sort((a, b) => a.id.localeCompare(b.id));
       if (map.limits.length) stage.limitation = map.limits.join(', ');
-      if (agents.some(agent => agent.blocker)) stage.limitation = 'Incomplete Codex planning';
+      if (provider && agents.some(agent => agent.blocker)) stage.limitation = 'Incomplete ' + providerName(provider) + ' planning';
       if (expired) stage.limitation = 'Time budget exhausted';
       await save(snapshot());
     }

@@ -15,14 +15,16 @@ import { mapProject, plan } from './mapper.js';
 import { evaluate, independentReview } from './evaluation.js';
 import { reviewImages, type VisualMode } from './visual.js';
 import { improve } from './improve.js';
+import { isProvider, type Provider } from './provider.js';
+import { probeProvider } from './agent-session.js';
 import { audit } from './audit.js';
 
-async function run(project: Awaited<ReturnType<typeof inspect>> | undefined, mode: string, automatic: boolean, cap: number, useCodex: boolean, visual?: VisualMode, live?: Live) {
+async function run(project: Awaited<ReturnType<typeof inspect>> | undefined, mode: string, automatic: boolean, cap: number, provider: Provider | undefined, visual?: VisualMode, live?: Live) {
   const id = randomUUID();
   const start = performance.now();
   const directory = await createDirectory(automatic ? process.cwd() : project!.root, id);
   const checkpoint = (data: Report) => save(directory, 'report.json', JSON.stringify(data, null, 2));
-  const report = automatic ? await adaptive(project?.root ?? process.cwd(), id, mode, cap, useCodex, checkpoint, visual && { directory, mode: visual }, live)
+  const report = automatic ? await adaptive(project?.root ?? process.cwd(), id, mode, cap, provider, checkpoint, visual && { directory, mode: visual }, live)
     : await configured(project!, id, mode, checkpoint);
   const complete = report.tested === report.total && !report.expired && !report.stages.some(stage => stage.limitation);
   report.evaluation = evaluate(report.stages, automatic, complete, project?.criteriaByFlow);
@@ -36,7 +38,7 @@ async function run(project: Awaited<ReturnType<typeof inspect>> | undefined, mod
       report.evaluation.overall = null;
     }
   }
-  if (useCodex && mode === 'ultra') {
+  if (provider && mode === 'ultra') {
     await checkpoint(report);
     report.review = await independentReview(report, Math.min(90000, 300000 - report.durationMs));
     report.durationMs = Math.round(performance.now() - start);
@@ -89,7 +91,7 @@ async function main() {
     console.log('ultra-qa audit --project DIR [--vault DIR] [--focus TERM] [--url URL] [--run PRIOR_UUID] [--approve-gap AREA_ID]');
     console.log('ultra-qa scan|test --url http://127.0.0.1:PORT/ [--max-pages 5] [--mode standard|ultra]');
     console.log('ultra-qa improve --project DIR [--preview|--apply] [--iterations 3] [--timeout-ms 300000] [--target 9] | resume --run UUID --project DIR --preview|--apply');
-    console.log('ultra-qa doctor | scan [--project DIR] | test [--auto] [--visual local|codex] [--agents codex] [--workers 1-3] [--project DIR] [--mode standard|ultra] | report --run UUID [--project DIR] [--format markdown|json]');
+    console.log('ultra-qa doctor [--agents codex|claude] | scan [--project DIR] | test [--auto] [--visual local|codex|claude] [--agents codex|claude] [--workers 1-3] [--project DIR] [--mode standard|ultra] | report --run UUID [--project DIR] [--format markdown|json]');
     return 0;
   }
   const { values } = parseArgs({ args, options: {
@@ -101,6 +103,8 @@ async function main() {
     preview: { type: 'boolean' }, apply: { type: 'boolean' }, iterations: { type: 'string' },
     'timeout-ms': { type: 'string' }, target: { type: 'string' },
   } });
+  if (values.agents !== undefined && !['doctor', 'test'].includes(command)) throw new Error('--agents requires doctor or test');
+  if (values.visual !== undefined && command !== 'test') throw new Error('--visual requires test');
   const project = values.project ?? '.';
   if (command === 'audit') {
     const maxPages = Number(values['max-pages'] ?? 5);
@@ -135,7 +139,13 @@ async function main() {
     throw new Error('Improvement options require improve or resume');
   }
   if (command === 'doctor') {
+    if (values.agents !== undefined && !isProvider(values.agents)) throw new Error('Expected --agents codex or claude');
     const probe = await doctor();
+    if (values.agents) {
+      const agent = await probeProvider(values.agents);
+      console.log(JSON.stringify({ ...probe, agent }));
+      return probe.executable && agent.ready ? 0 : 2;
+    }
     console.log(JSON.stringify(probe));
     return probe.executable ? 0 : 2;
   }
@@ -172,13 +182,13 @@ async function main() {
   if (command !== 'test' || !['standard', 'ultra'].includes(mode)) throw new Error('Invalid command or mode. See --help');
   const metadata = live ? undefined : await inspect(project);
   const automatic = Boolean(values.auto || !metadata?.configured);
-  if (values.agents !== undefined && (values.agents !== 'codex' || !automatic)) {
-    throw new Error('Use --agents codex with automatic discovery (--auto)');
+  if (values.agents !== undefined && (!isProvider(values.agents) || !automatic)) {
+    throw new Error('Use --agents codex or --agents claude with automatic discovery (--auto)');
   }
-  if (values.visual !== undefined && (!automatic || (values.visual !== 'local' && values.visual !== 'codex'))) {
-    throw new Error('Use --visual local or --visual codex with automatic discovery (--auto)');
+  if (values.visual !== undefined && (!automatic || (values.visual !== 'local' && !isProvider(values.visual)))) {
+    throw new Error('Use --visual local, --visual claude or --visual codex with automatic discovery (--auto)');
   }
-  return run(metadata, mode, automatic, cap, values.agents === 'codex', values.visual, live);
+  return run(metadata, mode, automatic, cap, values.agents, values.visual, live);
 }
 
 main().then(code => { process.exitCode = code; }).catch(error => {

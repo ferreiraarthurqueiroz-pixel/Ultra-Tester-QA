@@ -54,6 +54,9 @@ test('preview, resume, backup, verify and reject a second apply', t => {
   assert.match(readFileSync(file, 'utf8'), /data-ultra-qa/);
   assert.equal(invoke('resume', '--run', state.id, '--apply').status, 2);
   assert.equal(run(0, 'test', '--auto', '--visual', 'local').status, 'PASSED');
+  writeFileSync(file, artifact(state.id, 'original.html.bak'));
+  assert.equal(readFileSync(file, 'utf8'), broken);
+  assert.equal(run(1, 'test', '--auto', '--visual', 'local').status, 'FAILED');
 });
 
 test('stale source and invalid budgets are rejected', t => {

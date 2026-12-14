@@ -1,4 +1,4 @@
-import { requestJson } from './agents.js';
+import { requestJson, ProviderError } from './agent-session.js';
 import type { Evidence, Report, Stage } from './results.js';
 
 const criteria = ['rendering', 'runtime', 'navigation', 'controls', 'pricing', 'layout', 'labels', 'configured'] as const;
@@ -104,10 +104,10 @@ export async function independentReview(report: Report, timeout: number): Promis
     JSON.stringify({ status: report.status, overall: report.evaluation?.overall, observations }),
   ].join('\n');
   try {
-    const review = validateReview(await requestJson(prompt, reviewSchema, timeout), items);
+    const review = validateReview(await requestJson(report.provider ?? 'codex', prompt, reviewSchema, timeout), items);
     if (review.reason === 'consistent' && report.status !== 'PASSED') throw new Error('Incomplete run');
     return review;
-  } catch {
-    return { verdict: 'UNAVAILABLE', reason: 'Review session failed or evidence references invalid', evidence: [] };
+  } catch (error) {
+    return { verdict: 'UNAVAILABLE', reason: error instanceof ProviderError ? error.message : 'Review session failed or evidence references invalid', evidence: [] };
   }
 }
