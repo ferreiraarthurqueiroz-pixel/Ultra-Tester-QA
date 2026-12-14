@@ -92,7 +92,7 @@ Open the built checkout in Codex and ask `$ultra-tester-qa test the trusted bund
 
 ## Roadmap
 
-[Explore the milestones](ROADMAP.md). The next target is better documentation auditing. **Antigravity and Claude Code support is planned for v1.0.0.**
+[Explore the milestones](ROADMAP.md). **v0.5.0 prioritizes full Claude Code support** alongside Codex and improvements to documentation audits. Antigravity and OpenCode are planned for **v1.0.0**.
 
 ## Contributing
 

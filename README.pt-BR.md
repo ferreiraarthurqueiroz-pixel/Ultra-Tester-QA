@@ -92,7 +92,7 @@ Após compilar, abra a pasta no Codex e peça `$ultra-tester-qa teste o exemplo 
 
 ## Roadmap
 
-[Consulte os marcos](ROADMAP.md). A próxima prioridade é melhorar a auditoria documental. **O suporte ao Antigravity e ao Claude Code está planejado para a v1.0.0.**
+[Consulte os marcos](ROADMAP.md). A **v0.5.0 prioriza o suporte completo ao Claude Code** ao lado do Codex e melhorias na auditoria documental. Antigravity e OpenCode estão previstos para a **v1.0.0**.
 
 ## Como contribuir
 
