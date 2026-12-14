@@ -15,6 +15,8 @@
 
 Run browser checks against a local web app even when it has no test suite. Inspect failures, blocked checks and the evidence behind each result. Use the CLI on its own, with Codex or with Claude Code (experimental).
 
+**[Installation, configuration and recommended workflow](docs/setup.md)** · [Codex](docs/setup.md#codex) · [Claude Code](docs/setup.md#claude-code)
+
 ## See it in action
 
 A seller can filter the catalogue, but **Edit item** is disabled and **Publish** is missing. The audit flags both. After a reference patch, a targeted test saves an edit and checks that publication survives a reload.
@@ -38,6 +40,15 @@ A green build can coexist with a missing button. A visible button can still lose
 | Claude Code integration | Experimental · v0.5.0 | Native skill, planning, visual and evidence reviews |
 | Documentation audit | Experimental | Compare Markdown claims with source hints and rendered controls |
 | Layout repair | Limited | Preview and retest CSS changes on static HTML with owner approval |
+
+## Installation and recommended workflow
+
+**For your own project**, follow the [v0.5.0 setup guide](docs/setup.md) to verify the package, install the skills and configure permissions. Start with Standard, repeat in Ultra with local screenshots and review proposed changes before applying them.
+
+| Assistant | Example prompt |
+|---|---|
+| [Codex](docs/setup.md#codex) | `$ultra-tester-qa test ./site in Ultra with local screenshots. No edits.` |
+| [Claude Code](docs/setup.md#claude-code) | `/ultra-tester-qa test ./site in Ultra with local screenshots. No edits.` |
 
 ## Quick start
 

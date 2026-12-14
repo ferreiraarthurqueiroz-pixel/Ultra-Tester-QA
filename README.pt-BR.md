@@ -15,6 +15,8 @@
 
 Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Veja falhas, bloqueios e as evidências de cada resultado. Use a CLI sozinha, com o Codex ou com o Claude Code (experimental).
 
+**[Guia completo de instalação, configuração e uso](docs/setup.pt-BR.md)** · [Codex](docs/setup.pt-BR.md#codex) · [Claude Code](docs/setup.pt-BR.md#claude-code)
+
 ## Veja em ação
 
 O vendedor consegue filtrar o catálogo, mas **Edit item** está desabilitado e **Publish** não aparece. A auditoria sinaliza os dois problemas. Depois da correção de referência, um teste específico salva uma edição e verifica se a publicação permanece após recarregar a página.
@@ -38,6 +40,15 @@ O projeto pode compilar mesmo quando falta um botão. Um controle visível pode 
 | Integração com Codex | Opcional | Planejamento, revisão de evidências e skill local |
 | Auditoria documental | Experimental | Comparação de requisitos com indícios no código e controles na tela |
 | Correção de layout | Limitada | Prévia e reteste de CSS em HTML estático com autorização do responsável |
+
+## Instalação e uso recomendado
+
+**No seu projeto**, siga o [guia da v0.5.0](docs/setup.pt-BR.md) para validar o pacote, instalar as skills e configurar as permissões. Comece com Standard, repita em Ultra com capturas locais e peça uma revisão antes de aplicar correções.
+
+| Agente | Exemplo de mensagem |
+|---|---|
+| [Codex](docs/setup.pt-BR.md#codex) | `$ultra-tester-qa teste ./site em Ultra com capturas locais, sem editar.` |
+| [Claude Code](docs/setup.pt-BR.md#claude-code) | `/ultra-tester-qa teste ./site em Ultra com capturas locais, sem editar.` |
 
 ## Início rápido
 
