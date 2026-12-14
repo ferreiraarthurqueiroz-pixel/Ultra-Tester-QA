@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork · Seller catalogue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fc;color:#102447;font:16px Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:30px 5%}header,section,article,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:13px;letter-spacing:2px;font-weight:bold;color:#3d5579}header b{color:#174ecc}
+section{margin:30px 0 18px}h1{font-size:32px;margin:0;letter-spacing:-1px}
+article{padding:20px;border:1px solid #d6e0ef;background:white;border-radius:14px;margin:12px 0}
+strong{display:block;font-size:19px;margin:4px 0 10px}
+small{background:#d9f6ec;color:#006149;border-radius:6px;padding:4px 9px;font-weight:bold}
+.draft{background:#fff1d3;color:#875012}
+button,input{font:600 15px Arial;padding:11px 14px;border-radius:8px;border:1px solid #ccdaef;background:white;color:#19365b}
+button{cursor:pointer}button[aria-pressed=true],#publish{background:#184dda;color:white;border-color:#184dda}
+button:disabled{cursor:default;opacity:.48}input{width:180px;max-width:100%}output{color:#16614b}
+</style>
+<main>
+<header><b>◆ FIELDWORK</b> SELLER WORKSPACE</header>
+<section><h1>Catalogue</h1><button aria-pressed="false" id="filter">Live only</button></section>
+<article><div><strong>Glacier print</strong><small>Live</small></div><b>$24</b></article>
+<article id="item"><div><strong id="name">Coast poster</strong><small class="draft" id="state">Draft</small></div>
+<footer><button disabled id="edit">Edit item</button></footer></article>
+<output aria-live="polite"></output>
+</main>
+<script>
+const find = selector => document.querySelector(selector)
+const item = find('#item')
+const filter = find('#filter')
+const edit = find('#edit')
+const nameField = find('#name')
+const message = find('output')
+filter.onclick = () => {
+  const on = filter.getAttribute('aria-pressed') !== 'true'
+  filter.setAttribute('aria-pressed', on)
+  item.style.display = on && find('.draft') ? 'none' : ''
+}
+// The demo runner inserts the reference implementation here.
+</script>
+</html>

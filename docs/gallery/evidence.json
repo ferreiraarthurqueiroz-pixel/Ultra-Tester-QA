@@ -1,0 +1,466 @@
+[
+  {
+    "title": "Quoted draft label",
+    "id": "35237d15-78e8-47cf-bba6-83ac91ac402c",
+    "code": 1,
+    "status": "GAPS",
+    "claims": [
+      {
+        "id": "4eb79931c6ae775c49f4",
+        "source": "vault/Marketplace.md",
+        "line": 5,
+        "label": "Live only",
+        "status": "CONTROL_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "71d64ae9527da7923b8d",
+        "source": "vault/Marketplace.md",
+        "line": 7,
+        "label": "Publish",
+        "status": "NOT_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "8a0f58c4f52e42dc8a12",
+        "source": "vault/Marketplace.md",
+        "line": 6,
+        "label": "Edit draft",
+        "status": "PLANNED",
+        "http": 200
+      },
+      {
+        "id": "0872729496006f3b5507",
+        "source": "vault/Marketplace.md",
+        "line": 10,
+        "label": "Export",
+        "status": "PLANNED",
+        "http": 200
+      }
+    ]
+  },
+  {
+    "title": "Seller audit before",
+    "id": "43d20aef-4b25-4084-b266-660bfee67238",
+    "code": 1,
+    "status": "GAPS",
+    "claims": [
+      {
+        "id": "4eb79931c6ae775c49f4",
+        "source": "vault/Marketplace.md",
+        "line": 5,
+        "label": "Live only",
+        "status": "CONTROL_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "60d10a458f22b79f9e06",
+        "source": "vault/Marketplace.md",
+        "line": 6,
+        "label": "Edit item",
+        "status": "DISABLED",
+        "http": 200
+      },
+      {
+        "id": "71d64ae9527da7923b8d",
+        "source": "vault/Marketplace.md",
+        "line": 7,
+        "label": "Publish",
+        "status": "NOT_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "0872729496006f3b5507",
+        "source": "vault/Marketplace.md",
+        "line": 10,
+        "label": "Export",
+        "status": "PLANNED",
+        "http": 200
+      }
+    ]
+  },
+  {
+    "title": "Simulated approval",
+    "id": "62575d42-2b5e-4bed-a5a7-548f327da471",
+    "code": 0,
+    "status": "PLAN_READY"
+  },
+  {
+    "title": "Seller audit after",
+    "id": "feb2bcf9-258d-4814-a825-96d7c00de0bd",
+    "code": 0,
+    "status": "OBSERVED",
+    "claims": [
+      {
+        "id": "4eb79931c6ae775c49f4",
+        "source": "vault/Marketplace.md",
+        "line": 5,
+        "label": "Live only",
+        "status": "CONTROL_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "60d10a458f22b79f9e06",
+        "source": "vault/Marketplace.md",
+        "line": 6,
+        "label": "Edit item",
+        "status": "CONTROL_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "71d64ae9527da7923b8d",
+        "source": "vault/Marketplace.md",
+        "line": 7,
+        "label": "Publish",
+        "status": "CONTROL_OBSERVED",
+        "http": 200
+      },
+      {
+        "id": "0872729496006f3b5507",
+        "source": "vault/Marketplace.md",
+        "line": 10,
+        "label": "Export",
+        "status": "PLANNED",
+        "http": 200
+      }
+    ],
+    "changes": [
+      {
+        "id": "4eb79931c6ae775c49f4",
+        "before": "CONTROL_OBSERVED",
+        "after": "CONTROL_OBSERVED"
+      },
+      {
+        "id": "60d10a458f22b79f9e06",
+        "before": "DISABLED",
+        "after": "CONTROL_OBSERVED"
+      },
+      {
+        "id": "71d64ae9527da7923b8d",
+        "before": "NOT_OBSERVED",
+        "after": "CONTROL_OBSERVED"
+      },
+      {
+        "id": "0872729496006f3b5507",
+        "before": "PLANNED",
+        "after": "PLANNED"
+      }
+    ]
+  },
+  {
+    "title": "Rendered JavaScript on Node HTTP",
+    "id": "9291b66c-9a59-436f-b526-e7d698910e62",
+    "code": 0,
+    "status": "PASSED",
+    "tested": 6,
+    "total": 6,
+    "checks": [
+      {
+        "id": "functional/page-95779fa23e0cc2b7-controls/focus-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-controls/focus-1",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-controls/focus-2",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-controls/focus-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-controls/focus-1",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-controls/focus-2",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/horizontal-fit",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-controls/focus-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-controls/focus-1",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-controls/focus-2",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      }
+    ]
+  },
+  {
+    "title": "Web component",
+    "id": "7ac1e889-0449-4e36-82fa-9c6bf12aa1a4",
+    "code": 0,
+    "status": "PASSED",
+    "tested": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "functional/page-95779fa23e0cc2b7-controls/select-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-interactions/disclosure-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-controls/select-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-interactions/disclosure-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/horizontal-fit",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-controls/select-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-interactions/disclosure-0",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/http-200",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-95779fa23e0cc2b7-render/runtime",
+        "status": "PASSED"
+      }
+    ]
+  },
+  {
+    "title": "Suppressed confirmation",
+    "id": "14bda12f-bd01-42ea-ac07-8f9633f52e0c",
+    "code": 1,
+    "status": "FAILED",
+    "tested": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "functional/signup/confirmation",
+        "status": "FAILED"
+      },
+      {
+        "id": "edge/signup/invalid-email",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/signup/keyboard-submit",
+        "status": "FAILED"
+      }
+    ]
+  },
+  {
+    "title": "Working confirmation",
+    "id": "3f29a858-0798-4dda-9c76-693ddc1452ab",
+    "code": 0,
+    "status": "PASSED",
+    "tested": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "functional/signup/confirmation",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/signup/invalid-email",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/signup/keyboard-submit",
+        "status": "PASSED"
+      }
+    ]
+  },
+  {
+    "title": "Static discovery and narrow layout",
+    "id": "434a446f-cbc0-45b4-9334-1e33cfe10270",
+    "code": 1,
+    "status": "FAILED",
+    "tested": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "functional/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/horizontal-fit",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/visual-clipping",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/horizontal-fit",
+        "status": "FAILED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/visual-clipping",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      }
+    ]
+  },
+  {
+    "title": "Preview CSS",
+    "id": "9ba55a34-0451-4d6e-a593-263392945e50",
+    "code": 0,
+    "status": "PREVIEW_READY"
+  },
+  {
+    "title": "Apply to disposable copy",
+    "id": "9ba55a34-0451-4d6e-a593-263392945e50",
+    "code": 0,
+    "status": "TARGET_REACHED"
+  },
+  {
+    "title": "Static retest",
+    "id": "a652cdfb-13ef-4624-8934-8534ff17e783",
+    "code": 0,
+    "status": "PASSED",
+    "tested": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "functional/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/horizontal-fit",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "functional/page-0eb547304658805a-render/visual-clipping",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/horizontal-fit",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      },
+      {
+        "id": "edge/page-0eb547304658805a-render/visual-clipping",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-0eb547304658805a-render/content",
+        "status": "PASSED"
+      },
+      {
+        "id": "verification/page-0eb547304658805a-render/runtime",
+        "status": "PASSED"
+      }
+    ]
+  }
+]

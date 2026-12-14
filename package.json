@@ -32,6 +32,8 @@
     "lint": "eslint src test bench runner.cjs",
     "test": "npm run build && node --test test/*.test.mjs",
     "benchmark": "node bench/run.mjs",
+    "demo": "node demo/run.mjs",
+    "demo:media": "node demo/run.mjs --media",
     "prepack": "npm run build"
   },
   "dependencies": {

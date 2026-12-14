@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork · Shipping</title>
+<main><h1>Shipping</h1><shipping-options></shipping-options></main>
+<script>
+customElements.define('shipping-options', class extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = '<label>Delivery <select><option>Standard</option><option>Express</option></select></label>' +
+      '<details><summary>Delivery times</summary>Standard takes five days. Express takes two.</details>'
+  }
+})
+</script>
+</html>
