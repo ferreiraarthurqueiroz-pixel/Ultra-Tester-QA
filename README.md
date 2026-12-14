@@ -94,6 +94,16 @@ Use `audit --project DIR --vault NOTES --focus marketplace --url URL` with an au
 
 Run `npm run demo` from this checkout to reproduce [six demonstrations](docs/gallery/README.md), including a missed requirement caused by the label “Edit draft”. The demo simulates approval in an isolated fixture. The supplied reference patch implements the missing controls.
 
+### Wisp Leap · Before and after
+
+Watch two attempts side by side. The first misses the gate. The second collects all three stars and reaches the goal.
+
+[![The same launch in the prototype and the illustrated game. Select to watch.](docs/gallery/wisp-leap.png)](https://raw.githubusercontent.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/main/docs/gallery/wisp-leap.mp4)
+
+**[Watch the comparison · 10 seconds · MP4](https://raw.githubusercontent.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/main/docs/gallery/wisp-leap.mp4)**
+
+The coding agent redrew the scenery and animated the character. Both versions passed all three rounds of page checks in Ultra Tester QA v0.5.0. The improvement loop found no CSS changes to apply. A separate recording script replayed identical mouse inputs and confirmed matching trajectories and scores across all 300 frames.
+
 ## Benchmarks
 
 Run `npm run benchmark`. In the [controlled form benchmark](bench/RESULTS.md), Standard detected one missing confirmation. Ultra reproduced the same defect by keyboard. This measures one fixture.

@@ -94,6 +94,16 @@ Use `audit --project DIR --vault NOTAS --focus marketplace --url URL` com a past
 
 Execute `npm run demo` neste repositório para reproduzir as [seis demonstrações](docs/gallery/README.md), incluindo uma falha de classificação do rótulo “Edit draft”. A aprovação é simulada em ambiente isolado. O código de referência implementa os controles ausentes.
 
+### Wisp Leap · Antes e depois
+
+Veja duas tentativas lado a lado. A primeira erra o portal. Na segunda, o personagem coleta as três estrelas e chega ao destino.
+
+[![O mesmo lançamento no protótipo e na versão com cenário e animações. Clique para assistir.](docs/gallery/wisp-leap.png)](https://raw.githubusercontent.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/main/docs/gallery/wisp-leap.mp4)
+
+**[Assistir à comparação · 10 s · MP4](https://raw.githubusercontent.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/main/docs/gallery/wisp-leap.mp4)**
+
+O agente redesenhou o cenário e animou o personagem. O Ultra Tester QA v0.5.0 passou nas três rodadas de verificação da página em ambas as versões. O ciclo automático não precisou aplicar correções de CSS. Um script de gravação repetiu os mesmos movimentos do mouse e confirmou que a trajetória e a pontuação coincidiram nos 300 quadros.
+
 ## Benchmark
 
 Execute `npm run benchmark`. No [formulário de teste](bench/RESULTS.md), o Standard detectou a falta de confirmação e o Ultra reproduziu o mesmo defeito pelo teclado. O resultado se limita a esse exemplo.
