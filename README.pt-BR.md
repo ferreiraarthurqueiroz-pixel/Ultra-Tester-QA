@@ -17,13 +17,15 @@ Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Vej
 
 **[Guia completo de instalação, configuração e uso](docs/setup.pt-BR.md)** · [Codex](docs/setup.pt-BR.md#codex) · [Claude Code](docs/setup.pt-BR.md#claude-code)
 
-## Veja em ação
+## Auditoria de um marketplace
 
-O vendedor consegue filtrar o catálogo, mas **Edit item** está desabilitado e **Publish** não aparece. A auditoria sinaliza os dois problemas. Depois da correção de referência, um teste específico salva uma edição e verifica se a publicação permanece após recarregar a página.
+A [documentação do exemplo](demo/notes/Marketplace.md) diz que o vendedor pode editar e publicar produtos. O Ultra Tester QA abriu o catálogo no Chromium e encontrou **duas falhas**.
 
-![Quatro capturas do Chromium antes e depois da correção no catálogo](docs/gallery/marketplace.gif)
+[![Editar estava desativado e Publicar não aparecia. Após a correção, o vendedor conseguiu salvar o novo título e publicar o item.](docs/gallery/seller-audit.pt-BR.svg)](docs/gallery/README.md#3-documentation-audit)
 
-[Resultados](docs/gallery/runs.md) · [Evidências JSON](docs/gallery/evidence.json) · [Como reproduzir](docs/gallery/README.md)
+Após uma aprovação simulada, a ferramenta gerou um [plano de correção](docs/gallery/plan.md). O script da demonstração aplicou a [correção escrita para o exemplo](demo/seller.js). Um teste em Playwright confirmou que o novo título e a publicação persistiram após recarregar a página.
+
+[Ver a demonstração](docs/gallery/README.md#3-documentation-audit) · [Conferir os resultados](docs/gallery/runs.md) · [Reproduzir localmente](docs/gallery/README.md)
 
 ## Por que usar o Ultra Tester QA?
 

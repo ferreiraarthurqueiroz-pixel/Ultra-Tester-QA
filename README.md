@@ -17,13 +17,15 @@ Run browser checks against a local web app even when it has no test suite. Inspe
 
 **[Installation, configuration and recommended workflow](docs/setup.md)** · [Codex](docs/setup.md#codex) · [Claude Code](docs/setup.md#claude-code)
 
-## See it in action
+## Marketplace audit
 
-A seller can filter the catalogue, but **Edit item** is disabled and **Publish** is missing. The audit flags both. After a reference patch, a targeted test saves an edit and checks that publication survives a reload.
+The [sample requirements](demo/notes/Marketplace.md) say sellers can edit and publish products. Ultra Tester QA opened the catalogue in Chromium and found **two gaps**.
 
-![Four Chromium captures of the seller workflow before and after a reference patch](docs/gallery/marketplace.gif)
+[![Edit item was disabled and Publish was missing. After the fix, the seller saved a new title and published the item.](docs/gallery/seller-audit.svg)](docs/gallery/README.md#3-documentation-audit)
 
-[Read the results](docs/gallery/runs.md) · [Inspect the JSON](docs/gallery/evidence.json) · [Reproduce the demo](docs/gallery/README.md)
+After simulated approval, Ultra Tester QA generated a [repair plan](docs/gallery/plan.md). The demo script applied a [fix written for the example](demo/seller.js). A Playwright test confirmed that the new title and published status survived a page reload.
+
+[Watch the demo](docs/gallery/README.md#3-documentation-audit) · [Read the results](docs/gallery/runs.md) · [Run it locally](docs/gallery/README.md)
 
 ## Why Ultra Tester QA?
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 190" width="800" height="190" role="img" aria-labelledby="title" font-family="Arial, sans-serif" font-size="21">
+  <title id="title">Seller catalogue audit and browser retest</title>
+  <rect width="800" height="190" rx="16" fill="#0b1832"/>
+  <path d="M30 59H770M30 122H770" stroke="#263857"/>
+  <g font-size="15" font-weight="700" letter-spacing="1.6" fill="#a5bde5">
+    <text x="30" y="37">SELLER ACTION</text>
+    <text x="239" y="37">INITIAL AUDIT</text>
+    <text x="527" y="37">AFTER THE FIX</text>
+  </g>
+  <g transform="translate(0 91)">
+    <text x="30" y="7" fill="#f4f8ff" font-weight="700">Edit item</text>
+    <circle cx="250" r="11" fill="#49333a"/><path d="M245 0h10" stroke="#ffb68d" stroke-width="3" stroke-linecap="round"/>
+    <text x="272" y="7" fill="#ffc69e">Disabled</text>
+    <path d="M467 0h22m-7-7 7 7-7 7" fill="none" stroke="#859dc3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="538" r="11" fill="#124541"/><path d="M533 0l4 4 6-8" fill="none" stroke="#62f0c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="560" y="7" fill="#79f3cf">New title saved</text>
+  </g>
+  <g transform="translate(0 154)">
+    <text x="30" y="7" fill="#f4f8ff" font-weight="700">Publish</text>
+    <circle cx="250" r="11" fill="#49333a"/><path d="M245 0h10" stroke="#ffb68d" stroke-width="3" stroke-linecap="round"/>
+    <text x="272" y="7" fill="#ffc69e">Missing</text>
+    <path d="M467 0h22m-7-7 7 7-7 7" fill="none" stroke="#859dc3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="538" r="11" fill="#124541"/><path d="M533 0l4 4 6-8" fill="none" stroke="#62f0c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="560" y="7" fill="#79f3cf">Item went live</text>
+  </g>
+</svg>
