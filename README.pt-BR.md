@@ -1,0 +1,107 @@
+[English](README.md) · [Guia da CLI](docs/guide.md) · [Exemplos](docs/gallery/README.md) · [Roadmap](ROADMAP.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/art/dark.png">
+  <img src="docs/art/light.png" width="100%" alt="Ultra Tester QA">
+</picture>
+
+[![QA](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/actions/workflows/ci.yml/badge.svg)](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA)](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/latest)
+[![License](https://img.shields.io/github/license/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-24-387e39)](package.json)
+[![Playwright](https://img.shields.io/github/package-json/dependency-version/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/@playwright/test?label=Playwright)](package.json)
+
+# Ultra Tester QA
+
+Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Veja falhas, bloqueios e as evidências de cada resultado. Use a CLI sozinha ou com o Codex.
+
+## Veja em ação
+
+O vendedor consegue filtrar o catálogo, mas **Edit item** está desabilitado e **Publish** não aparece. A auditoria sinaliza os dois problemas. Depois da correção de referência, um teste específico salva uma edição e verifica se a publicação permanece após recarregar a página.
+
+![Quatro capturas do Chromium antes e depois da correção no catálogo](docs/gallery/marketplace.gif)
+
+[Resultados](docs/gallery/runs.md) · [Evidências JSON](docs/gallery/evidence.json) · [Como reproduzir](docs/gallery/README.md)
+
+## Por que usar o Ultra Tester QA?
+
+O projeto pode compilar mesmo quando falta um botão. Um controle visível pode perder as alterações do usuário. A CLI registra o que o navegador observou e ajuda a identificar quais requisitos ainda precisam de testes.
+
+## Funcionalidades
+
+| Recurso | Estado | O que você pode verificar |
+|---|---|---|
+| Descoberta automática | Disponível | Controles, links, foco e layout nas páginas analisadas |
+| Modos Standard e Ultra | Disponível | Testes funcionais, com casos de borda e repetição em contexto novo no Ultra |
+| Suítes configuradas | Disponível | Verificações Playwright e critérios definidos pelo projeto |
+| Integração com Codex | Opcional | Planejamento, revisão de evidências e skill local |
+| Auditoria documental | Experimental | Comparação de requisitos com indícios no código e controles na tela |
+| Correção de layout | Limitada | Prévia e reteste de CSS em HTML estático com autorização do responsável |
+
+## Início rápido
+
+Use Node.js 24 e npm no Windows ou Linux. O suporte ao macOS é experimental. Em um projeto existente, veja a [instalação pelo pacote](docs/guide.md#install-a-release).
+
+```sh
+git clone https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA.git
+cd Ultra-Tester-QA
+npm ci
+npm run build
+npx --no-install playwright install chromium --only-shell
+node dist/cli.js doctor
+node dist/cli.js test --project example --mode ultra
+```
+
+O resultado esperado é `PASSED` em três pares de fluxo e rodada. Para testar um servidor local confiável com rotas GET seguras, ajuste a porta abaixo.
+
+```sh
+node dist/cli.js test --url http://127.0.0.1:5173/ --mode ultra
+```
+
+## Como funciona
+
+```mermaid
+flowchart TD
+    A[URL local ou HTML] --> B[Project Mapper]
+    B --> C[Adaptive Orchestrator]
+    C --> D[Testes no Chromium]
+    E[Suítes Playwright] --> D
+    D --> F[Evidências JSON e Markdown]
+    G[Notas e código] --> H[Auditoria documental]
+    H --> I[Revisão de perfil e resultado]
+    F --> I
+```
+
+Os relatórios ficam em `.ultra-qa/runs/<id>/` na pasta de execução para testes automáticos e no projeto alvo para suítes configuradas. O código de saída 1 indica falha observada. O código 2 indica cobertura incompleta ou erro operacional.
+
+## Auditoria documental
+
+Use `audit --project DIR --vault NOTAS --focus marketplace --url URL` com a pasta autorizada do projeto. A ferramenta prioriza Markdown, links do Obsidian e referências do Graphify. O agente verifica o perfil de acesso e o comportamento antes de pedir autorização. [Fluxo e limites](docs/guide.md#check-documentation-against-a-running-project-experimental)
+
+## Exemplos reais
+
+Execute `npm run demo` neste repositório para reproduzir as [seis demonstrações](docs/gallery/README.md), incluindo uma falha de classificação do rótulo “Edit draft”. A aprovação é simulada em ambiente isolado. O código de referência implementa os controles ausentes.
+
+## Benchmark
+
+Execute `npm run benchmark`. No [formulário de teste](bench/RESULTS.md), o Standard detectou a falta de confirmação e o Ultra reproduziu o mesmo defeito pelo teclado. O resultado se limita a esse exemplo.
+
+## Integração com Codex
+
+Após compilar, abra a pasta no Codex e peça `$ultra-tester-qa teste o exemplo local confiável em modo ultra`. Para levar a [skill](.agents/skills/ultra-tester-qa/SKILL.md) a outro projeto, copie a pasta dela para `.agents/skills/` e instale a CLI no projeto. [Planejamento e revisão](docs/guide.md#codex-assisted-planning)
+
+## Roadmap
+
+[Consulte os marcos](ROADMAP.md). A próxima prioridade é melhorar a auditoria documental. **O suporte ao Antigravity e ao Claude Code está planejado para a v1.0.0.**
+
+## Como contribuir
+
+[Comece pela documentação](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/issues/2) ou [relate uma falha reproduzível](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/issues/new/choose). Veja o [guia de contribuição](CONTRIBUTING.md).
+
+## Segurança e privacidade
+
+Use aplicações locais confiáveis, dados descartáveis e suítes revisadas. Scripts das páginas e testes executam código. Revise os relatórios antes de compartilhar. Os modos assistidos podem enviar evidências ao Codex. [Orientações de segurança](SECURITY.md)
+
+## Licença
+
+[MIT](LICENSE) · Projeto independente de código aberto.
