@@ -106,11 +106,13 @@ export function extract(markdown: string, source: string, focus?: string) {
     const bullet = /^[-*+]\s|^\d+\.\s/.test(line);
     const requirement = /\b(?:deve|permite|disponivel|completo|implementado|must|available|supports|allows|implemented)\b/.test(normalize(line));
     if (!route && !label && !bullet && !requirement && !(focus && normalize(line).includes(normalize(focus)))) continue;
-    const future = draft || headings.some(h => h.planned) || planned.test(normalize(line)) || /^[-*] \[ \]|\bTODO\b/.test(line);
-    const uncertain = /\b(?:nao|not|never|example|exemplo|opcional|optional|talvez|maybe|disabled|desabilitad[oa]|ocult[oa]|hidden|inativo|indisponivel)\b/.test(normalize(line));
+    const control = /\b(?:button|botao|link|menu|aba|campo|tab|input|action|acao)\b/.test(normalize(line));
+    // A quoted control name describes the UI, not the delivery status.
+    const context = control && label ? line.replace(/["“`]([^"”`]{2,80})["”`]/g, (match, text) => text === label ? ' ' : match) : line;
+    const future = draft || headings.some(h => h.planned) || planned.test(normalize(context)) || /^[-*] \[ \]|\bTODO\b/.test(context);
+    const uncertain = /\b(?:nao|not|never|example|exemplo|opcional|optional|talvez|maybe|disabled|desabilitad[oa]|ocult[oa]|hidden|inativo|indisponivel)\b/.test(normalize(context));
     const intent = future ? 'planned' : uncertain || (!route && !label) ? 'review' : 'current';
     const path = route ?? headings.findLast(h => h.route)?.route;
-    const control = /\b(?:button|botao|link|menu|aba|campo|tab|input|action|acao)\b/.test(normalize(line));
     const digest = fingerprint(line);
     rows.push({ id: fingerprint([source, area, path, digest].join('|')), area, source, line: index + 1,
       route: path, label, intent, control, digest });

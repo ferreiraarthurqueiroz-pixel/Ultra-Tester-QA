@@ -94,3 +94,14 @@ test('audit documents, Graphify hints and rendered behavior with approval, stale
   assert.equal(complete.changes[1].after, 'CONTROL_OBSERVED');
   assert.equal(await readFile(note, 'utf8'), text);
 });
+
+test('quoted control names retain their status context in English and Portuguese', () => {
+  const intent = text => extract(text, 'docs/shop.md').at(-1).intent;
+  assert.equal(intent('- /shop button "Edit draft"'), 'current');
+  assert.equal(intent('- /shop botão “Editar rascunho”'), 'current');
+  assert.equal(intent('- /shop button `Hidden items`'), 'current');
+  assert.equal(intent('- /shop button "Edit draft" disabled'), 'review');
+  assert.equal(intent('- /shop botão "Editar rascunho" planejado'), 'planned');
+  assert.equal(intent('# Roadmap\n- /shop button "Edit draft"'), 'planned');
+  assert.equal(intent('---\nstatus: draft\n---\n- /shop button "Edit draft"'), 'planned');
+});

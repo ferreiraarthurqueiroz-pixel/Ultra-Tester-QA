@@ -82,7 +82,7 @@ try {
   await writeFile(market, original.replace('Edit item', 'Edit draft'))
   const ambiguous = await run('Quoted draft label', 1, audit)
   const detected = ambiguous.requirements.find(r => r.label === 'Edit draft')
-  assert.ok(['PLANNED', 'DISABLED'].includes(detected.status))
+  assert.equal(detected.status, 'DISABLED')
   console.log('Edit draft expected DISABLED, observed', detected.status)
   await writeFile(note, requirements)
   await writeFile(market, original)
