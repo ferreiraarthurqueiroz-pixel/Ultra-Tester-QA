@@ -13,7 +13,7 @@
 
 # Ultra Tester QA
 
-Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Veja falhas, bloqueios e as evidências de cada resultado. Use a CLI sozinha ou com o Codex.
+Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Veja falhas, bloqueios e as evidências de cada resultado. Use a CLI sozinha, com o Codex ou com o Claude Code (experimental).
 
 ## Veja em ação
 
@@ -34,6 +34,7 @@ O projeto pode compilar mesmo quando falta um botão. Um controle visível pode 
 | Descoberta automática | Disponível | Controles, links, foco e layout nas páginas analisadas |
 | Modos Standard e Ultra | Disponível | Testes funcionais, com casos de borda e repetição em contexto novo no Ultra |
 | Suítes configuradas | Disponível | Verificações Playwright e critérios definidos pelo projeto |
+| Integração com Claude Code | Experimental · v0.5.0 | Skill nativa, planejamento, análise visual e revisão das evidências |
 | Integração com Codex | Opcional | Planejamento, revisão de evidências e skill local |
 | Auditoria documental | Experimental | Comparação de requisitos com indícios no código e controles na tela |
 | Correção de layout | Limitada | Prévia e reteste de CSS em HTML estático com autorização do responsável |
@@ -86,13 +87,15 @@ Execute `npm run demo` neste repositório para reproduzir as [seis demonstraçõ
 
 Execute `npm run benchmark`. No [formulário de teste](bench/RESULTS.md), o Standard detectou a falta de confirmação e o Ultra reproduziu o mesmo defeito pelo teclado. O resultado se limita a esse exemplo.
 
-## Integração com Codex
+## Claude Code e Codex
+
+Após compilar o projeto, abra o Claude Code no repositório e digite `/ultra-tester-qa teste o exemplo local confiável em modo ultra`. O [guia do Claude Code](docs/claude-code.md) explica como instalar a skill, autorizar o uso do modelo e reproduzir a comparação.
 
 Após compilar, abra a pasta no Codex e peça `$ultra-tester-qa teste o exemplo local confiável em modo ultra`. Para levar a [skill](.agents/skills/ultra-tester-qa/SKILL.md) a outro projeto, copie a pasta dela para `.agents/skills/` e instale a CLI no projeto. [Planejamento e revisão](docs/guide.md#codex-assisted-planning)
 
 ## Roadmap
 
-[Consulte os marcos](ROADMAP.md). A **v0.5.0 prioriza o suporte completo ao Claude Code** ao lado do Codex e melhorias na auditoria documental. Antigravity e OpenCode estão previstos para a **v1.0.0**.
+[Consulte os marcos](ROADMAP.md). A **v0.5.0 adiciona suporte ao Claude Code** ao lado do Codex e melhora a auditoria documental. O próximo marco prioriza fluxos de várias etapas e o estado da aplicação. Antigravity e OpenCode estão previstos para a **v1.0.0**.
 
 ## Como contribuir
 
@@ -100,7 +103,7 @@ Após compilar, abra a pasta no Codex e peça `$ultra-tester-qa teste o exemplo 
 
 ## Segurança e privacidade
 
-Use aplicações locais confiáveis, dados descartáveis e suítes revisadas. Scripts das páginas e testes executam código. Revise os relatórios antes de compartilhar. Os modos assistidos podem enviar evidências ao Codex. [Orientações de segurança](SECURITY.md)
+Use aplicações locais confiáveis, dados descartáveis e suítes revisadas. Scripts das páginas e testes executam código. Revise os relatórios antes de compartilhar. Os modos assistidos podem enviar evidências ao provedor selecionado. [Orientações de segurança](SECURITY.md)
 
 ## Licença
 

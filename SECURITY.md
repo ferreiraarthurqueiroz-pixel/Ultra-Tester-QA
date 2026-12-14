@@ -8,7 +8,9 @@ Only run test on reviewed, trusted suites in an isolated environment with minimu
 
 The CLI stores IDs, suite paths, line numbers, platform data, durations and outcomes locally. Use public-safe identifiers. Raw output is kept in memory and temporary runner files are removed after execution. Review local artifacts before sharing. Never commit credentials or production data.
 
-Screenshots are opt-in. Visual mode retains viewport images locally. Text inputs, textareas, selects, editable elements, iframes and elements marked data-qa-private are masked in magenta. Other page text and graphics can contain personal data. Use synthetic inputs and only enable --visual codex when all visible content is approved for transmission to Codex. Visual recommendations are untrusted model output.
+Screenshots are opt-in. Visual mode retains viewport images locally. Text inputs, textareas, selects, editable elements, iframes and elements marked data-qa-private are masked in magenta. Other page text and graphics can contain personal data. Use synthetic inputs and only enable `--visual codex` or `--visual claude` when all visible content is approved for transmission to that provider. Visual recommendations are untrusted model output.
+
+Use trusted provider executables on PATH. The optional `--agents` modes send counts, hashed IDs, check choices and, in Ultra, numeric and categorical evidence to the configured service. The optional agent doctor sends a synthetic probe. These calls can incur charges. Claude Code uses user settings, which may route requests through another service. Check the destination and retention policy first. The CLI does not control the parent assistant’s context or permissions.
 
 Improvement runs capture local screenshots. Use a trusted working directory outside the site's public web root. Keep checkpoints private. Applied runs retain a full copy of the original HTML, which can include inline content and scripts. Only resume your own trusted checkpoints. Review layout changes at additional widths before deploying. The automatic checks cover two specific viewports.
 

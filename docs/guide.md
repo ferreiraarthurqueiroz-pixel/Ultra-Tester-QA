@@ -3,16 +3,16 @@
 [![QA](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/actions/workflows/ci.yml/badge.svg)](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/actions/workflows/ci.yml)
 [Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases) · [MIT license](../LICENSE) · [Report a bug](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/issues/new/choose)
 
-Give Ultra Tester QA a running local web app, a public HTML directory or a trusted Playwright suite. The CLI maps the interface, plans browser checks and records what passed, failed or could not be tested. Each run produces JSON evidence and a Markdown report. This independent project targets desktop Chromium and optionally uses Codex.
+Give Ultra Tester QA a running local web app, a public HTML directory or a trusted Playwright suite. The CLI maps the interface, plans browser checks and records what passed, failed or could not be tested. Each run produces JSON evidence and a Markdown report. This independent project targets desktop Chromium and optionally uses Codex or [Claude Code](claude-code.md).
 
 ## Install a release
 
-The v0.4.0 release checks run on Windows and Linux. macOS is experimental. Hosted macOS runners were unavailable during release validation. Pull requests and manual QA runs include macOS.
+The v0.5.0 release checks run on Windows and Linux. macOS is experimental. Pull requests and manual QA runs include macOS.
 
-Download the package and SHA256SUMS from [GitHub Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases). Compare the package hash with SHA256SUMS using `Get-FileHash` or `sha256sum`. In a trusted Node.js 24 project, run the following from the directory containing the archive.
+Download the package and SHA256SUMS from [GitHub Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases). Compare the package hash with SHA256SUMS using `Get-FileHash` or `sha256sum`. In a trusted Node.js 24 project, run the following from the directory containing both the archive and the project’s package.json.
 
 ```sh
-npm install -D ./ultra-tester-qa-0.4.0.tgz @playwright/test@1.66.0
+npm install --prefix . -D ./ultra-tester-qa-0.5.0.tgz @playwright/test@1.66.0
 npx --no-install playwright install chromium --only-shell
 npx --no-install ultra-qa doctor
 npx --no-install ultra-qa test --project node_modules/ultra-tester-qa/example --mode ultra
@@ -48,7 +48,7 @@ ultra-qa audit --project ./app --vault ./notes --focus marketplace --url http://
 
 The CLI reads Markdown and MDX, follows one level of unique Obsidian note links with a focus term, uses Graphify node labels to prioritize sources and checks the rendered page. The optional Graphify index belongs at `graphify-out/graph.json` inside the project. Without a URL, current UI claims stay blocked. English and Portuguese markers help identify plans, ambiguity, simple paths and quoted labels. Review the referenced lines in context. Prose, business rules, multi-step outcomes and user roles require agent review. A stale graph or different translation can mislead string matching.
 
-Read `audit.md` and `audit.json` in the caller's `.ultra-qa/runs/<id>/`. Exit 1 flags potential discrepancies such as a missing route or disabled button. Exit 2 indicates missing evidence, limits or operational errors. Exit 0 covers observed assertions or successful plan generation. A matching button can still have a broken handler. The Codex skill checks the cited source, intended role and outcome before requesting changes. Subagents return evidence to the main agent. Only the main agent asks the owner to approve a specific scope.
+Read `audit.md` and `audit.json` in the caller's `.ultra-qa/runs/<id>/`. Exit 1 flags potential discrepancies such as a missing route or disabled button. Exit 2 indicates missing evidence, limits or operational errors. Exit 0 covers observed assertions or successful plan generation. A matching button can still have a broken handler. Both skills check the cited source, intended role and outcome before requesting changes. Subagents return evidence to the main agent. Only the main agent asks the owner to approve a specific scope.
 
 After explicit approval, repeat the command with `--run <id> --approve-gap <areaId>` using the IDs from the handoff. The CLI resamples the evidence and generates a local `plan.md` for the selected area. It rejects changed evidence or incomplete discovery. The agent expands this plan with the documented acceptance criteria and implements only authorized work. After review and browser tests repeat the original command with `--run <id>` alone to compare observations. Changed requirements need reconciliation.
 
@@ -98,9 +98,9 @@ Chromium executes the selected checks in each round. The catalog covers page tit
 
 ## Generated scenarios and evidence review
 
-In automatic Codex runs, planners can also design up to two ordered scenarios per eligible flow. Pages with two or more checkboxes and a live region qualify. Each scenario combines two to five different checkbox indices, optionally after changing a select. Indices are zero-based in DOM order. A select index of -1 keeps the defaults. The browser checks the running sum of labeled BRL increments and restores the original state. These scenarios assume immediate additive pricing. The agent supplies indices only. Unsupported markup can yield skipped checks.
+In automatic agent-assisted runs, planners can also design up to two ordered scenarios per eligible flow. Pages with two or more checkboxes and a live region qualify. Each scenario combines two to five different checkbox indices, optionally after changing a select. Indices are zero-based in DOM order. A select index of -1 keeps the defaults. The browser checks the running sum of labeled BRL increments and restores the original state. These scenarios assume immediate additive pricing. The agent supplies indices only. Unsupported markup can yield skipped checks.
 
-Ultra mode with `--agents codex` starts one additional ephemeral session after browser execution. It receives aggregate status, overall score and indexed observations including round, category, outcome and numeric prices. It reviews consistency and cites evidence from the run. A challenge or unavailable review prevents a passing result. A failed test retains precedence. This is a separate evidence review using the local Codex account. The reviewer has no independent browser observation. The review accepts up to 500 observations and uses at most 90 seconds of the remaining automatic budget.
+Ultra mode with `--agents codex` or `--agents claude` starts one additional ephemeral session after browser execution. It receives aggregate status, overall score and indexed observations including round, category, outcome and numeric prices. It reviews consistency and cites evidence from the run. A challenge or unavailable review prevents a passing result. A failed test retains precedence. This is a separate evidence review using the selected provider. The reviewer has no independent browser observation. The review accepts up to 500 observations and uses at most 90 seconds of the remaining automatic budget.
 
 ### Reading scores
 
@@ -114,7 +114,7 @@ Run `node dist/cli.js test --auto --project ../site/dist --visual local` to save
 
 Local checks measure document width and horizontal clipping of visible headings, links, labels and buttons with hidden or clipped overflow. The latter uses a two-pixel tolerance and excludes ellipsized text. Coordinates are viewport pixels. A measured failure affects the layout score and exit status. Inspect the linked images for intentional cropping and animation effects.
 
-Use `--visual codex` only for images approved for sharing with Codex. It sends the captures to an additional ephemeral Codex session for a subjective review of hierarchy, readability, visible usability, identity and responsiveness. Generic appearance uses a percentage describing styling and conveys no authorship information. Each assessment cites files, confidence, a visible observation and a recommendation. Responsive ratings require paired widths from the same page. Visual opinions are advisory and kept outside the measured score. Missing review data prevents a passing status. This flag works independently of `--agents codex`.
+Use `--visual codex` or `--visual claude` only for images approved for sharing with the selected provider. It sends the captures to an additional ephemeral session for a subjective review of hierarchy, readability, visible usability, identity and responsiveness. Generic appearance uses a percentage describing styling and conveys no authorship information. Each assessment cites files, confidence, a visible observation and a recommendation. Responsive ratings require paired widths from the same page. Visual opinions are advisory and kept outside the measured score. Missing review data prevents a passing status. This flag works independently of `--agents`.
 
 See the [privacy guidance](../SECURITY.md) before capturing real data.
 
@@ -149,7 +149,7 @@ An exit code of 0 also covers a successful planning or preview operation. Check 
 
 ## Install in another project
 
-Run `npm pack` here. In a trusted project, run `npm install -D /path/to/ultra-tester-qa-0.4.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
+Run `npm pack` here. In a trusted project, run `npm install --prefix . -D /path/to/ultra-tester-qa-0.5.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
 
 Use [the example configuration](../example/ultra-qa.config.json) as a template. Version 1 takes a platform of `chromium-desktop`, an array of unique flow IDs, separate project-relative spec files under `suites` and optional `timeoutMs` (1–3600000, default 300000). Use a unique title per round such as `signup/confirmation` in `test()`. Each segment starts with a lowercase letter, then lowercase letters, digits or hyphens, up to 64 characters. Use ordinary pass/fail assertions. Expected failures, skips and missing mappings prevent approval. The CLI supplies its own runner configuration, with one worker and zero retries. Start any required local server separately.
 

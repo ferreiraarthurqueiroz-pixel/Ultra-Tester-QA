@@ -1,19 +1,23 @@
-# Ultra Tester QA v0.4.0
+# Ultra Tester QA v0.5.0
 
-First public release for Node.js 24 and desktop Chromium.
+Claude Code joins Codex as an optional QA assistant. Browser-only testing remains the default.
 
-Windows and Linux passed the release checks. macOS remains experimental because GitHub could not allocate a runner for either of the first two builds.
+## What's new
 
-- Discover pages and plan checks from a trusted local web app or static HTML directory.
-- Run functional, edge and verification rounds in Ultra mode. Inspect evidence IDs, coverage and untested flows in JSON and Markdown.
-- Group configured Playwright flows by project-specific criteria.
-- Use the optional Codex skill for planning and evidence review.
-- Compare Markdown, Obsidian notes and Graphify hints with code and rendered controls in the experimental audit.
+- Start a guided session with the bundled `/ultra-tester-qa` Claude Code skill.
+- Use `doctor --agents claude` to check connectivity. Select `--agents claude` for automatic planning and independent evidence review in Ultra mode.
+- Opt in separately to screenshot review with `--visual claude`. Use `--visual local` to keep captures local.
+- Validate both providers' responses against shared schemas and report unavailable reviews as incomplete.
+- Audit quoted button names such as “Edit draft” without treating the label as a planning marker.
 
-Download the npm archive and verify its SHA-256 digest against SHA256SUMS. See the README for installation and a reproducible sample.
+## Verification and limits
 
-## Scope and limitations
+Both real CLIs detected an incorrect combined price and passed the corrected example. See the [comparison and reproduction steps](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/blob/v0.5.0/docs/claude-code.md). Claude Code support is experimental. The live comparison used a local model router on Windows. Other providers and environments may behave differently. Model calls may incur charges.
 
-Use trusted local targets with synthetic data. Automatic coverage is limited to discovered checks. Authentication, business outcomes and gameplay need additional verification. A rendered control alone cannot establish that a transaction succeeded. The isolated runtime blocks redirects, service workers and WebSockets. A local Trace Viewer trial returned HTTP 200 but failed content and viewport checks. Its cause remains unresolved.
+Use trusted local projects and synthetic data. Confirm permissions before sending screenshots or applying repairs. macOS remains experimental.
 
-The audit produces evidence and optional plans. Changes to a target require owner authorization. Other agent harnesses are outside this release.
+## Install
+
+Download `ultra-tester-qa-0.5.0.tgz` and verify it against `SHA256SUMS`. Follow the [installation guide](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/blob/v0.5.0/docs/guide.md#install-a-release) for Node.js 24 and Chromium.
+
+[Previous release · v0.4.0](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/tag/v0.4.0)

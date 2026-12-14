@@ -13,7 +13,7 @@
 
 # Ultra Tester QA
 
-Run browser checks against a local web app even when it has no test suite. Inspect failures, blocked checks and the evidence behind each result. Use the CLI on its own or with Codex.
+Run browser checks against a local web app even when it has no test suite. Inspect failures, blocked checks and the evidence behind each result. Use the CLI on its own, with Codex or with Claude Code (experimental).
 
 ## See it in action
 
@@ -35,6 +35,7 @@ A green build can coexist with a missing button. A visible button can still lose
 | Standard and Ultra runs | Available | Functional checks, plus edge cases and a fresh replay in Ultra |
 | Configured suites | Available | Project-specific Playwright assertions and criteria |
 | Codex integration | Optional | Planning, evidence review and a local skill |
+| Claude Code integration | Experimental · v0.5.0 | Native skill, planning, visual and evidence reviews |
 | Documentation audit | Experimental | Compare Markdown claims with source hints and rendered controls |
 | Layout repair | Limited | Preview and retest CSS changes on static HTML with owner approval |
 
@@ -86,13 +87,15 @@ Run `npm run demo` from this checkout to reproduce [six demonstrations](docs/gal
 
 Run `npm run benchmark`. In the [controlled form benchmark](bench/RESULTS.md), Standard detected one missing confirmation. Ultra reproduced the same defect by keyboard. This measures one fixture.
 
-## Codex integration
+## Claude Code and Codex
+
+After building the project, start Claude Code and enter `/ultra-tester-qa test the trusted bundled example in ultra mode`. The [Claude Code guide](docs/claude-code.md) covers installation, opt-in model use and real comparison runs.
 
 Open the built checkout in Codex and ask `$ultra-tester-qa test the trusted bundled example in ultra mode`. To use the [skill](.agents/skills/ultra-tester-qa/SKILL.md) elsewhere, copy its directory into the project's `.agents/skills/` and install the CLI there. [Planning and review](docs/guide.md#codex-assisted-planning)
 
 ## Roadmap
 
-[Explore the milestones](ROADMAP.md). **v0.5.0 prioritizes full Claude Code support** alongside Codex and improvements to documentation audits. Antigravity and OpenCode are planned for **v1.0.0**.
+[Explore the milestones](ROADMAP.md). **v0.5.0 adds Claude Code support** alongside Codex and improves documentation audits. The next milestone focuses on multi-step flows and application state. Antigravity and OpenCode are planned for **v1.0.0**.
 
 ## Contributing
 
@@ -100,7 +103,7 @@ Open the built checkout in Codex and ask `$ultra-tester-qa test the trusted bund
 
 ## Security and privacy
 
-Use trusted local apps, disposable data and reviewed suites. Page scripts and test files execute code. Keep reports private until redacted. Codex-assisted modes can send evidence to Codex. [Security guidance](SECURITY.md)
+Use trusted local apps, disposable data and reviewed suites. Page scripts and test files execute code. Keep reports private until redacted. Agent-assisted modes can send evidence to the selected provider. [Security guidance](SECURITY.md)
 
 ## License
 
