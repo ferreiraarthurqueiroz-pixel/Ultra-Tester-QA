@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "platform": "chromium-desktop",
+  "flows": [
+    "signup"
+  ],
+  "suites": {
+    "functional": "functional.spec.cjs",
+    "edge": "edge.spec.cjs",
+    "verification": "verification.spec.cjs"
+  }
+}

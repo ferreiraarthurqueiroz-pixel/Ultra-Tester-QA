@@ -1,0 +1,47 @@
+{
+  "name": "ultra-tester-qa",
+  "version": "0.4.0",
+  "description": "Evidence-based QA for local web apps, documentation audits and trusted Playwright suites",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA#readme",
+  "repository": "github:ferreiraarthurqueiroz-pixel/Ultra-Tester-QA",
+  "bugs": "https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/issues",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "ultra-qa": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "runner.cjs",
+    "example/*.cjs",
+    "example/form.html",
+    "example/ultra-qa.config.json",
+    "bench/RESULTS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    ".agents/skills/ultra-tester-qa/SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test bench runner.cjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "benchmark": "node bench/run.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.0",
+    "parse5": "^8.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

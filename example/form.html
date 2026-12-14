@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Newsletter test fixture</title>
+<form>
+  <label>Email <input type="email" required></label>
+  <button>Subscribe</button>
+  <output aria-live="polite"></output>
+</form>
+<script>
+  document.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    if (location.hash !== '#broken') document.querySelector('output').value = 'Subscribed';
+  };
+</script>
+</html>
