@@ -7,6 +7,8 @@ Give Ultra Tester QA a running local web app, a public HTML directory or a trust
 
 ## Install a release
 
+The v0.4.0 release checks run on Windows and Linux. macOS is experimental. Hosted macOS runners were unavailable during release validation. Pull requests and manual QA runs include macOS.
+
 Download the package and SHA256SUMS from [GitHub Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases). Compare the package hash with SHA256SUMS using `Get-FileHash` or `sha256sum`. In a trusted Node.js 24 project, run the following from the directory containing the archive.
 
 ```sh

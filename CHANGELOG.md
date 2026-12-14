@@ -2,6 +2,8 @@
 
 First public release for Node.js 24 and desktop Chromium.
 
+Windows and Linux passed the release checks. macOS remains experimental because GitHub could not allocate a runner for either of the first two builds.
+
 - Discover pages and plan checks from a trusted local web app or static HTML directory.
 - Run functional, edge and verification rounds in Ultra mode. Inspect evidence IDs, coverage and untested flows in JSON and Markdown.
 - Group configured Playwright flows by project-specific criteria.
