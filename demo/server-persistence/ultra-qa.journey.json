@@ -1,0 +1,93 @@
+{
+  "file": "index.html",
+  "files": [
+    "index.html",
+    "draft.js",
+    "theme.css",
+    "draft-server.json"
+  ],
+  "steps": [
+    {
+      "action": "text",
+      "selector": "#title",
+      "value": "First edition"
+    },
+    {
+      "action": "click",
+      "selector": "#save"
+    },
+    {
+      "action": "text",
+      "selector": "#status",
+      "value": "Enter a title"
+    },
+    {
+      "action": "fill",
+      "selector": "#draft",
+      "value": "Second edition"
+    },
+    {
+      "action": "click",
+      "selector": "#save"
+    },
+    {
+      "action": "text",
+      "selector": "#status",
+      "value": "Saved"
+    },
+    {
+      "action": "reload"
+    },
+    {
+      "action": "text",
+      "selector": "#title",
+      "value": "Second edition"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "stored",
+      "value": "Second edition"
+    },
+    {
+      "action": "text",
+      "selector": "#title",
+      "value": "Second edition"
+    },
+    {
+      "action": "fill",
+      "selector": "#draft",
+      "value": "Winter catalogue"
+    },
+    {
+      "action": "click",
+      "selector": "#save"
+    },
+    {
+      "action": "text",
+      "selector": "#status",
+      "value": "Saved"
+    },
+    {
+      "action": "reload"
+    },
+    {
+      "action": "text",
+      "selector": "#title",
+      "value": "Winter catalogue"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "stored",
+      "value": "Winter catalogue"
+    },
+    {
+      "action": "text",
+      "selector": "#title",
+      "value": "Winter catalogue"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Seller draft</title>
+<h1>Seller draft</h1>
+<p id="title"></p>
+<label>New title <input id="draft"></label><button id="save">Save</button>
+<p id="status" role="status"></p>
+<script>
+const title = document.querySelector('#title');
+const draft = document.querySelector('#draft');
+const status = document.querySelector('#status');
+const key = 'seller.draft.title';
+title.textContent = localStorage.getItem(key) || 'First edition';
+document.querySelector('#save').onclick = () => {
+  const value = draft.value.trim();
+  if (!value) {
+    status.textContent = 'Enter a title';
+    return;
+  }
+  title.textContent = value;
+  status.textContent = 'Saved';
+};
+</script>

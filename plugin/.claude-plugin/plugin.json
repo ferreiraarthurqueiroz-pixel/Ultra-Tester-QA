@@ -1,0 +1,7 @@
+{
+  "name": "ultra-tester-qa",
+  "version": "0.6.0",
+  "description": "Evidence-based QA for trusted local projects",
+  "author": { "name": "Poe QZ" },
+  "skills": "./skills/"
+}

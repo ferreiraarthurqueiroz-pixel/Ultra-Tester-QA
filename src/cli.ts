@@ -85,9 +85,29 @@ async function configured(project: Awaited<ReturnType<typeof inspect>>, id: stri
   return snapshot();
 }
 
+import { repair, repairProvider } from './repair-cycle.js';
+import { readTarget, runJourney } from './journey.js';
+
 async function main() {
   const [command, ...args] = process.argv.slice(2);
+  if (command === 'journey' || command === 'repair') {
+    const { values } = parseArgs({ args, options: {
+      project: { type: 'string' }, provider: { type: 'string' },
+      approve: { type: 'string' }, apply: { type: 'boolean' },
+    } });
+    if (!values.project) throw new Error('Specify --project DIR');
+    if (command === 'repair') {
+      if (values.apply && !values.approve) throw new Error('Apply requires --approve RUN_ID');
+      return repair(values.project, repairProvider(values.provider), values.approve, values.apply);
+    }
+    if (values.provider || values.approve || values.apply) throw new Error('Journey only requires --project');
+    const target = await readTarget(values.project);
+    const steps = await runJourney(target.files, target.spec);
+    console.log(JSON.stringify({ steps }));
+    return steps.some(step => step.status === 'blocked') ? 2 : steps.some(step => step.status === 'failed') ? 1 : 0;
+  }
   if (!command || command === '--help') {
+    console.log('ultra-qa journey --project DIR | repair --project DIR --provider codex|claude [--approve RUN_ID [--apply]]');
     console.log('ultra-qa audit --project DIR [--vault DIR] [--focus TERM] [--url URL] [--run PRIOR_UUID] [--approve-gap AREA_ID]');
     console.log('ultra-qa scan|test --url http://127.0.0.1:PORT/ [--max-pages 5] [--mode standard|ultra]');
     console.log('ultra-qa improve --project DIR [--preview|--apply] [--iterations 3] [--timeout-ms 300000] [--target 9] | resume --run UUID --project DIR --preview|--apply');

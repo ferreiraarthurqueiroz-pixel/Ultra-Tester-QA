@@ -1,0 +1,20 @@
+{
+  "name": "ultra-tester-qa-dev",
+  "interface": {
+    "displayName": "Ultra Tester QA Development"
+  },
+  "plugins": [
+    {
+      "name": "ultra-tester-qa",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
