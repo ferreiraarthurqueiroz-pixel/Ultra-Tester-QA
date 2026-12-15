@@ -1,6 +1,6 @@
 {
   "name": "ultra-tester-qa",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Evidence-based QA for local web apps, documentation audits and trusted Playwright suites",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,13 @@
     ".claude/skills/ultra-tester-qa/SKILL.md",
     ".agents/skills/ultra-tester-qa/SKILL.md",
     "README.md",
-    "LICENSE"
+    "plugin/**",
+    "docs/v0.6-development.md",
+    "docs/setup.md",
+    "docs/setup.pt-BR.md",
+    "docs/guide.md",
+    "demo/persistence/**",
+    "demo/server-persistence/**"
   ],
   "scripts": {
     "build": "tsc",

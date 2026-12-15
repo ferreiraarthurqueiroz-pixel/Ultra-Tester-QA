@@ -17,6 +17,10 @@ Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Vej
 
 **[Guia completo de instalação, configuração e uso](docs/setup.pt-BR.md)** · [Codex](docs/setup.pt-BR.md#codex) · [Claude Code](docs/setup.pt-BR.md#claude-code)
 
+## Novidades da v0.6.0
+
+Dez skills para Codex e Claude Code. O ciclo de correção agora gera uma prévia com aprovação, passa por revisão independente e retesta jornadas de edição, recarga e persistência em disco no adaptador Node. [Instalação do plugin e evidências](docs/v0.6-development.md)
+
 ## Auditoria de um marketplace
 
 A [documentação do exemplo](demo/notes/Marketplace.md) diz que o vendedor pode editar e publicar produtos. O Ultra Tester QA abriu o catálogo no Chromium e encontrou **duas falhas**.
@@ -45,7 +49,7 @@ O projeto pode compilar mesmo quando falta um botão. Um controle visível pode 
 
 ## Instalação e uso recomendado
 
-**No seu projeto**, siga o [guia da v0.5.0](docs/setup.pt-BR.md) para validar o pacote, instalar as skills e configurar as permissões. Comece com Standard, repita em Ultra com capturas locais e peça uma revisão antes de aplicar correções.
+**No seu projeto**, siga o [guia da v0.6.0](docs/setup.pt-BR.md) para validar o pacote, instalar as skills e configurar as permissões. Comece com Standard, repita em Ultra com capturas locais e peça uma revisão antes de aplicar correções.
 
 | Agente | Exemplo de mensagem |
 |---|---|
@@ -118,7 +122,7 @@ Após compilar, abra a pasta no Codex e peça `$ultra-tester-qa teste o exemplo 
 
 ## Roadmap
 
-[Consulte os marcos](ROADMAP.md). A **v0.5.0 adiciona suporte ao Claude Code** ao lado do Codex e melhora a auditoria documental. O próximo marco prioriza fluxos de várias etapas e o estado da aplicação. Antigravity e OpenCode estão previstos para a **v1.0.0**.
+[Consulte os marcos](ROADMAP.md). O próximo marco amplia a cobertura de APIs e serviços. Antigravity e OpenCode estão previstos para a **v1.0.0**.
 
 ## Como contribuir
 

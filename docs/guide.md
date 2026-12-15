@@ -5,14 +5,16 @@
 
 Give Ultra Tester QA a running local web app, a public HTML directory or a trusted Playwright suite. The CLI maps the interface, plans browser checks and records what passed, failed or could not be tested. Each run produces JSON evidence and a Markdown report. This independent project targets desktop Chromium and optionally uses Codex or [Claude Code](claude-code.md).
 
+[Ten-skill plugin and persistence repair](v0.6-development.md)
+
 ## Install a release
 
-The v0.5.0 release checks run on Windows and Linux. macOS is experimental. Pull requests and manual QA runs include macOS.
+The v0.6.0 release checks run on Windows and Linux. macOS is experimental. Pull requests and manual QA runs include macOS.
 
 Download the package and SHA256SUMS from [GitHub Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases). Compare the package hash with SHA256SUMS using `Get-FileHash` or `sha256sum`. In a trusted Node.js 24 project, run the following from the directory containing both the archive and the project’s package.json.
 
 ```sh
-npm install --prefix . -D ./ultra-tester-qa-0.5.0.tgz @playwright/test@1.66.0
+npm install --prefix . -D ./ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0
 npx --no-install playwright install chromium --only-shell
 npx --no-install ultra-qa doctor
 npx --no-install ultra-qa test --project node_modules/ultra-tester-qa/example --mode ultra
@@ -149,7 +151,7 @@ An exit code of 0 also covers a successful planning or preview operation. Check 
 
 ## Install in another project
 
-Run `npm pack` here. In a trusted project, run `npm install --prefix . -D /path/to/ultra-tester-qa-0.5.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
+Run `npm pack` here. In a trusted project, run `npm install --prefix . -D /path/to/ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
 
 Use [the example configuration](../example/ultra-qa.config.json) as a template. Version 1 takes a platform of `chromium-desktop`, an array of unique flow IDs, separate project-relative spec files under `suites` and optional `timeoutMs` (1–3600000, default 300000). Use a unique title per round such as `signup/confirmation` in `test()`. Each segment starts with a lowercase letter, then lowercase letters, digits or hyphens, up to 64 characters. Use ordinary pass/fail assertions. Expected failures, skips and missing mappings prevent approval. The CLI supplies its own runner configuration, with one worker and zero retries. Start any required local server separately.
 

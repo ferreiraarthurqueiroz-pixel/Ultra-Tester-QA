@@ -17,6 +17,10 @@ Run browser checks against a local web app even when it has no test suite. Inspe
 
 **[Installation, configuration and recommended workflow](docs/setup.md)** · [Codex](docs/setup.md#codex) · [Claude Code](docs/setup.md#claude-code)
 
+## New in v0.6.0
+
+Ten skills for Codex and Claude Code. The scoped repair loop uses an approved preview, independent review, and browser retests that verify persistence after a server restart with the bundled Node adapter. [Plugin setup and execution evidence](docs/v0.6-development.md)
+
 ## Marketplace audit
 
 The [sample requirements](demo/notes/Marketplace.md) say sellers can edit and publish products. Ultra Tester QA opened the catalogue in Chromium and found **two gaps**.
@@ -45,7 +49,7 @@ A green build can coexist with a missing button. A visible button can still lose
 
 ## Installation and recommended workflow
 
-**For your own project**, follow the [v0.5.0 setup guide](docs/setup.md) to verify the package, install the skills and configure permissions. Start with Standard, repeat in Ultra with local screenshots and review proposed changes before applying them.
+**For your own project**, follow the [v0.6.0 setup guide](docs/setup.md) to verify the package, install the skills and configure permissions. Start with Standard, repeat in Ultra with local screenshots and review proposed changes before applying them.
 
 | Assistant | Example prompt |
 |---|---|
@@ -118,7 +122,7 @@ Open the built checkout in Codex and ask `$ultra-tester-qa test the trusted bund
 
 ## Roadmap
 
-[Explore the milestones](ROADMAP.md). **v0.5.0 adds Claude Code support** alongside Codex and improves documentation audits. The next milestone focuses on multi-step flows and application state. Antigravity and OpenCode are planned for **v1.0.0**.
+[Explore the milestones](ROADMAP.md). The next milestone expands API and service coverage. Antigravity and OpenCode are planned for **v1.0.0**.
 
 ## Contributing
 

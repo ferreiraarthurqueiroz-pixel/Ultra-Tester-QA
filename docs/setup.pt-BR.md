@@ -4,7 +4,7 @@
 
 Comece pelo navegador local. Instale a skill no projeto para orientar o agente. Ative chamadas ao modelo só quando quiser planejamento ou revisão. Você pode usar um dos agentes ou os dois.
 
-## 1. Instale a v0.5.0 no seu projeto
+## 1. Instale a v0.6.0 no seu projeto
 
 Use Node.js 24, npm e um diretório confiável no Windows ou Linux. O suporte ao macOS é experimental. Execute os comandos no PowerShell ou Bash. Se já compilou este repositório seguindo o README, pule a instalação e a cópia das skills. Use `node dist/cli.js` no lugar de `npx --no-install ultra-qa` nos exemplos.
 
@@ -16,14 +16,14 @@ npm --version
 node -e "require('node:fs').accessSync('package.json');console.log(process.cwd())"
 ```
 
-Baixe o [pacote da versão](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.5.0/ultra-tester-qa-0.5.0.tgz) nessa pasta. Execute a primeira linha separadamente e prossiga somente se aparecer **SHA-256 OK**. Confira o [SHA256SUMS](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.5.0/SHA256SUMS).
+Baixe o [pacote da versão](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.6.0/ultra-tester-qa-0.6.0.tgz) nessa pasta. Use o comando abaixo para conferir o pacote antes de instalar. Salve na mesma pasta o [SHA256SUMS](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.6.0/SHA256SUMS).
 
 ```sh
-node -e "const f=require('node:fs'),h=require('node:crypto').createHash('sha256').update(f.readFileSync('ultra-tester-qa-0.5.0.tgz')).digest('hex');if(h!=='d9065007491db8eab0c20b2be3d6ff78d375c3812b06988af65d9dee7f2402c4')throw Error('SHA-256 mismatch');console.log('SHA-256 OK')"
+node -e "const f=require('node:fs'),h=require('node:crypto').createHash('sha256').update(f.readFileSync('ultra-tester-qa-0.6.0.tgz')).digest('hex');if(h!==f.readFileSync('SHA256SUMS','utf8').match(/^([a-fA-F0-9]{64})\s+\*?ultra-tester-qa-0\.6\.0\.tgz\s*$/m)?.[1]?.toLowerCase())throw Error('SHA-256 mismatch');console.log('SHA-256 OK')"
 ```
 
 ```sh
-npm install --prefix . -D ./ultra-tester-qa-0.5.0.tgz @playwright/test@1.66.0
+npm install --prefix . -D ./ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0
 npx --no-install playwright install chromium --only-shell
 npx --no-install ultra-qa doctor
 npx --no-install ultra-qa test --project node_modules/ultra-tester-qa/example --mode ultra
@@ -36,6 +36,8 @@ Espere `executable: true` e um relatório PASSED com 3/3 verificações do cadas
 Abra o agente na pasta onde você copiar a skill. Revise o SKILL.md antes. Os comandos preservam arquivos existentes. Reinicie a sessão após copiar. Se usar uma pasta separada para QA, abra essa pasta como workspace e informe o caminho ou a URL do aplicativo.
 
 ### Codex
+
+Para usar as dez skills, instale o pacote de plugin pelo [guia da v0.6.0](v0.6-development.md). As instruções abaixo servem para instalar apenas a skill legada.
 
 Instale e faça login no [Codex](https://developers.openai.com/codex/cli/). Copie a [skill do projeto](https://developers.openai.com/codex/skills/).
 
@@ -57,6 +59,8 @@ npx --no-install ultra-qa doctor --agents codex
 ```
 
 ### Claude Code
+
+Para usar as dez skills, carregue o pacote de plugin pelo [guia da v0.6.0](v0.6-development.md). As instruções abaixo servem para instalar apenas a skill legada.
 
 Instale e faça login no [Claude Code](https://code.claude.com/docs/en/setup). Copie a [skill do projeto](https://code.claude.com/docs/en/skills).
 

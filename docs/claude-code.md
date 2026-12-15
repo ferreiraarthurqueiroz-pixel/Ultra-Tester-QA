@@ -1,4 +1,6 @@
-# Claude Code · v0.5.0
+# Claude Code
+
+For the v0.6.0 plugin, see [installing the ten skills](v0.6-development.md). The agent-assisted benchmark in this guide was recorded on v0.5.0.
 
 Use the local skill to guide a QA session or select Claude Code as the CLI planner. The CLI always runs the actual browser checks. A planner can choose catalog checks and checkbox sequences. Only recorded browser evidence counts toward measured coverage.
 
@@ -12,7 +14,7 @@ Use a trusted checkout with Node.js 24, Chromium and an authenticated `claude` e
 
 Expect three passing signup flow-round pairs. Cross-check the ID with `node dist/cli.js report --project example --run UUID`. Replace UUID with the reported ID. A skill invocation can send context and command output to the parent assistant. Use synthetic data and review tool permissions.
 
-For another trusted project, run `npm pack` in the checkout. In the target directory with its own package.json, install the local archive with `npm install --prefix . -D /path/to/ultra-tester-qa-0.5.0.tgz`. Copy only `node_modules/ultra-tester-qa/.claude/skills/ultra-tester-qa` to `.claude/skills/ultra-tester-qa` after checking for local customizations. Use the project's local `ultra-qa` binary. No global skill or permission changes are needed. To remove the integration, remove only your copied skill, restart Claude Code and run `npm uninstall --prefix . ultra-tester-qa` if the project no longer needs the CLI. Reports remain local.
+For another trusted project, run `npm pack` in the checkout. In the target directory with its own package.json, install the local archive with `npm install --prefix . -D /path/to/ultra-tester-qa-0.6.0.tgz`. Copy only `node_modules/ultra-tester-qa/.claude/skills/ultra-tester-qa` to `.claude/skills/ultra-tester-qa` after checking for local customizations. Use the project's local `ultra-qa` binary. No global skill or permission changes are needed. To remove the integration, remove only your copied skill, restart Claude Code and run `npm uninstall --prefix . ultra-tester-qa` if the project no longer needs the CLI. Reports remain local.
 
 ### Windows troubleshooting
 
