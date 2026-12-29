@@ -17,7 +17,15 @@ Run browser checks against a local web app even when it has no test suite. Inspe
 
 **[Installation, configuration and recommended workflow](docs/setup.md)** · [Codex](docs/setup.md#codex) · [Claude Code](docs/setup.md#claude-code)
 
-## New in v0.6.0
+## New in v0.7.0
+
+Check a trusted local JSON endpoint with a read-only GET. The same contract works across Node.js and Python. Reports distinguish missing fields, wrong types and blocked requests. [API guide](docs/guide.md#api-contracts)
+
+~~~sh
+ultra-qa api --url http://127.0.0.1:3000/api/user --require user.id:number --require user.name:string
+~~~
+
+## v0.6.0
 
 Ten skills for Codex and Claude Code. The scoped repair loop uses an approved preview, independent review, and browser retests that verify persistence after a server restart with the bundled Node adapter. [Plugin setup and execution evidence](docs/v0.6-development.md)
 
@@ -49,7 +57,7 @@ A green build can coexist with a missing button. A visible button can still lose
 
 ## Installation and recommended workflow
 
-**For your own project**, follow the [v0.6.0 setup guide](docs/setup.md) to verify the package, install the skills and configure permissions. Start with Standard, repeat in Ultra with local screenshots and review proposed changes before applying them.
+**For your own project**, follow the [v0.7.0 setup guide](docs/setup.md) to verify the package, install the skills and configure permissions. Start with Standard, repeat in Ultra with local screenshots and review proposed changes before applying them.
 
 | Assistant | Example prompt |
 |---|---|

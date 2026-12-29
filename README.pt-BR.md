@@ -17,7 +17,15 @@ Teste uma aplicação web local no navegador mesmo sem uma suíte de testes. Vej
 
 **[Guia completo de instalação, configuração e uso](docs/setup.pt-BR.md)** · [Codex](docs/setup.pt-BR.md#codex) · [Claude Code](docs/setup.pt-BR.md#claude-code)
 
-## Novidades da v0.6.0
+## Novidades da v0.7.0
+
+Valide uma API JSON local de confiança com uma requisição GET. O mesmo contrato funciona em Node.js e Python. O relatório distingue campos ausentes, tipos incorretos e acesso bloqueado. [Guia da API](docs/guide.md#api-contracts)
+
+~~~sh
+ultra-qa api --url http://127.0.0.1:3000/api/user --require user.id:number --require user.name:string
+~~~
+
+## v0.6.0
 
 Dez skills para Codex e Claude Code. O ciclo de correção agora gera uma prévia com aprovação, passa por revisão independente e retesta jornadas de edição, recarga e persistência em disco no adaptador Node. [Instalação do plugin e evidências](docs/v0.6-development.md)
 
@@ -49,7 +57,7 @@ O projeto pode compilar mesmo quando falta um botão. Um controle visível pode 
 
 ## Instalação e uso recomendado
 
-**No seu projeto**, siga o [guia da v0.6.0](docs/setup.pt-BR.md) para validar o pacote, instalar as skills e configurar as permissões. Comece com Standard, repita em Ultra com capturas locais e peça uma revisão antes de aplicar correções.
+**No seu projeto**, siga o [guia da v0.7.0](docs/setup.pt-BR.md) para validar o pacote, instalar as skills e configurar as permissões. Comece com Standard, repita em Ultra com capturas locais e peça uma revisão antes de aplicar correções.
 
 | Agente | Exemplo de mensagem |
 |---|---|

@@ -1,11 +1,13 @@
-# Ultra Tester QA v0.6.0
+# Ultra Tester QA v0.7.0
 
-- Ten coordinated skills for Codex and Claude Code. Guided QA and the improvement loop have dedicated skills.
-- Declarative browser journeys that exercise saving, reloading and re-opening state.
-- Scoped repair with explicit preview and apply approval, separate review, bounded retries, randomized retests and backups.
-- Multi-file repair for the bundled Node draft server. The browser checks the title after restart, and the verifier reads the saved value directly from disk.
-- Live Codex and Claude Code runs each passed 19 of 19 steps after applying their own fixes to disposable copies.
+Check a trusted local HTTP service with one read-only GET. The same field and type checks run against Node.js and Python services in CI.
 
-The Node adapter supports the supplied draft API and an explicit list of flat HTML, CSS, JavaScript and configuration files. Arbitrary server entry points, production databases and deployment are outside this release.
+~~~sh
+ultra-qa api --url http://127.0.0.1:3000/api/user --require user.id:number --require user.name:string
+~~~
 
-Install the archive after comparing it with SHA256SUMS. [Plugin installation, scope and evidence](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/blob/v0.6.0/docs/v0.6-development.md)
+- Distinguish a missing field or wrong type from a blocked request.
+- Review JSON and Markdown evidence with one-based field positions. Reports omit URLs, headers, field names and response bodies.
+- Requests stay on loopback with a five-second deadline and a 1 MiB response limit.
+
+Verify the archive against SHA256SUMS before installation. [Installation](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/blob/v0.7.0/docs/setup.md) · [Contract syntax and limits](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/blob/v0.7.0/docs/guide.md#api-contracts)

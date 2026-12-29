@@ -17,6 +17,7 @@ import { reviewImages, type VisualMode } from './visual.js';
 import { improve } from './improve.js';
 import { isProvider, type Provider } from './provider.js';
 import { probeProvider } from './agent-session.js';
+import { runApi, apiMarkdown, type ApiReport } from './api.js';
 import { audit } from './audit.js';
 
 async function run(project: Awaited<ReturnType<typeof inspect>> | undefined, mode: string, automatic: boolean, cap: number, provider: Provider | undefined, visual?: VisualMode, live?: Live) {
@@ -90,6 +91,7 @@ import { readTarget, runJourney } from './journey.js';
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
+  if (command === 'api') return runApi(args);
   if (command === 'journey' || command === 'repair') {
     const { values } = parseArgs({ args, options: {
       project: { type: 'string' }, provider: { type: 'string' },
@@ -107,6 +109,7 @@ async function main() {
     return steps.some(step => step.status === 'blocked') ? 2 : steps.some(step => step.status === 'failed') ? 1 : 0;
   }
   if (!command || command === '--help') {
+    console.log('ultra-qa api --url http://127.0.0.1:PORT/path --require field:type [--require nested.field:type]');
     console.log('ultra-qa journey --project DIR | repair --project DIR --provider codex|claude [--approve RUN_ID [--apply]]');
     console.log('ultra-qa audit --project DIR [--vault DIR] [--focus TERM] [--url URL] [--run PRIOR_UUID] [--approve-gap AREA_ID]');
     console.log('ultra-qa scan|test --url http://127.0.0.1:PORT/ [--max-pages 5] [--mode standard|ultra]');
@@ -174,9 +177,9 @@ async function main() {
     if (!values.run || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(values.run) ||
         !['json', 'markdown'].includes(format)) throw new Error('Invalid run ID or format');
     const path = join('.ultra-qa', 'runs', values.run, 'report.json');
-    const report: Report = JSON.parse(await readFile(await within(await realpath(project), path), 'utf8'));
+    const report: Report | ApiReport = JSON.parse(await readFile(await within(await realpath(project), path), 'utf8'));
     if (report.id !== values.run) throw new Error('Run ID mismatch');
-    console.log(format === 'json' ? JSON.stringify(report, null, 2) : markdown(report));
+    console.log(format === 'json' ? JSON.stringify(report, null, 2) : 'kind' in report ? apiMarkdown(report) : markdown(report));
     return 0;
   }
   const cap = Number(values.workers ?? 3);

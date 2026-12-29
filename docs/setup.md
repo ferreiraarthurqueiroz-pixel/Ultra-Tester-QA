@@ -4,7 +4,7 @@
 
 Start with a local browser run. Add the project skill for guided QA. Enable model calls only when you want planning or a review. You can use either assistant or both.
 
-## 1. Install v0.6.0 in your project
+## 1. Install v0.7.0 in your project
 
 Use Node.js 24, npm and a trusted working directory on Windows or Linux. macOS is experimental. Run the commands in PowerShell or Bash. If you already built this repository using the README, skip installation and skill copying. Use `node dist/cli.js` instead of `npx --no-install ultra-qa` below.
 
@@ -16,14 +16,14 @@ npm --version
 node -e "require('node:fs').accessSync('package.json');console.log(process.cwd())"
 ```
 
-Download the [release archive](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.6.0/ultra-tester-qa-0.6.0.tgz) into that directory. Use the command below to verify the archive before installing. Also save [SHA256SUMS](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.6.0/SHA256SUMS) in the same directory.
+Download the [release archive](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.7.0/ultra-tester-qa-0.7.0.tgz) into that directory. Use the command below to verify the archive before installing. Also save [SHA256SUMS](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases/download/v0.7.0/SHA256SUMS) in the same directory.
 
 ```sh
-node -e "const f=require('node:fs'),h=require('node:crypto').createHash('sha256').update(f.readFileSync('ultra-tester-qa-0.6.0.tgz')).digest('hex');if(h!==f.readFileSync('SHA256SUMS','utf8').match(/^([a-fA-F0-9]{64})\s+\*?ultra-tester-qa-0\.6\.0\.tgz\s*$/m)?.[1]?.toLowerCase())throw Error('SHA-256 mismatch');console.log('SHA-256 OK')"
+node -e "const f=require('node:fs'),h=require('node:crypto').createHash('sha256').update(f.readFileSync('ultra-tester-qa-0.7.0.tgz')).digest('hex');if(h!==f.readFileSync('SHA256SUMS','utf8').match(/^([a-fA-F0-9]{64})\s+\*?ultra-tester-qa-0\.7\.0\.tgz\s*$/m)?.[1]?.toLowerCase())throw Error('SHA-256 mismatch');console.log('SHA-256 OK')"
 ```
 
 ```sh
-npm install --prefix . -D ./ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0
+npm install --prefix . -D ./ultra-tester-qa-0.7.0.tgz @playwright/test@1.66.0
 npx --no-install playwright install chromium --only-shell
 npx --no-install ultra-qa doctor
 npx --no-install ultra-qa test --project node_modules/ultra-tester-qa/example --mode ultra

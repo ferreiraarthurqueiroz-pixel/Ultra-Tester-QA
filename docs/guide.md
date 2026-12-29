@@ -9,12 +9,12 @@ Give Ultra Tester QA a running local web app, a public HTML directory or a trust
 
 ## Install a release
 
-The v0.6.0 release checks run on Windows and Linux. macOS is experimental. Pull requests and manual QA runs include macOS.
+The v0.7.0 release checks run on Windows and Linux. macOS is experimental. Pull requests and manual QA runs include macOS.
 
 Download the package and SHA256SUMS from [GitHub Releases](https://github.com/ferreiraarthurqueiroz-pixel/Ultra-Tester-QA/releases). Compare the package hash with SHA256SUMS using `Get-FileHash` or `sha256sum`. In a trusted Node.js 24 project, run the following from the directory containing both the archive and the project’s package.json.
 
 ```sh
-npm install --prefix . -D ./ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0
+npm install --prefix . -D ./ultra-tester-qa-0.7.0.tgz @playwright/test@1.66.0
 npx --no-install playwright install chromium --only-shell
 npx --no-install ultra-qa doctor
 npx --no-install ultra-qa test --project node_modules/ultra-tester-qa/example --mode ultra
@@ -151,7 +151,7 @@ An exit code of 0 also covers a successful planning or preview operation. Check 
 
 ## Install in another project
 
-Run `npm pack` here. In a trusted project, run `npm install --prefix . -D /path/to/ultra-tester-qa-0.6.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
+Run `npm pack` here. In a trusted project, run `npm install --prefix . -D /path/to/ultra-tester-qa-0.7.0.tgz @playwright/test@1.66.0`, install Chromium as above and use `npx --no-install ultra-qa` in place of `node dist/cli.js`. Keep the test package version aligned so the runner and suites use one Playwright instance.
 
 Use [the example configuration](../example/ultra-qa.config.json) as a template. Version 1 takes a platform of `chromium-desktop`, an array of unique flow IDs, separate project-relative spec files under `suites` and optional `timeoutMs` (1–3600000, default 300000). Use a unique title per round such as `signup/confirmation` in `test()`. Each segment starts with a lowercase letter, then lowercase letters, digits or hyphens, up to 64 characters. Use ordinary pass/fail assertions. Expected failures, skips and missing mappings prevent approval. The CLI supplies its own runner configuration, with one worker and zero retries. Start any required local server separately.
 
@@ -169,3 +169,23 @@ Reports live under `.ultra-qa/runs/<UUID>/`. Evidence keys combine round, flow a
 Open this checkout in Codex after building and invoke `$ultra-tester-qa test the trusted bundled example in ultra mode`. To use the skill elsewhere copy the repository's `.agents/skills/ultra-tester-qa` folder into the same location in your trusted project. The skill uses the local CLI. No API key is required by the CLI itself.
 
 See [benchmark results](../bench/RESULTS.md), [contributing](../CONTRIBUTING.md) and [security](../SECURITY.md).
+
+## API contracts
+
+Start a trusted local service with a public, side-effect-free GET route. Run this command in a writable directory, changing the port for each service.
+
+~~~sh
+ultra-qa api --url http://127.0.0.1:3000/api/user --require user.id:number --require user.name:string
+~~~
+
+Repeat --require for 1–64 unique dot paths. Use names with letters, digits, underscores or hyphens and zero-based array indices (items.0.id). Types are string, number, boolean, array, object and null. Extra properties are allowed. A match establishes presence and type only.
+
+- Exit 0 PASSED requires HTTP 200 and matching UTF-8 JSON (application/json or application/*+json).
+- Exit 1 FAILED covers missing or mistyped fields, malformed JSON, unexpected media types and other unexpected HTTP statuses.
+- Exit 2 BLOCKED covers redirects, 401/403/407/408/429/503, transport failures, a five-second deadline, unsupported content encodings and responses over 1 MiB. Invalid arguments also exit 2 before a run starts.
+
+Use plain HTTP on 127.0.0.1, localhost (mapped to IPv4) or [::1] with an explicit non-default port. Paths support letters, digits, underscores, slashes and hyphens. Credentials, query strings and fragments are rejected. The client sends one GET without cookies or authentication and never follows redirects.
+
+Read .ultra-qa/runs/ID/report.json or run ultra-qa report --run ID. Field positions start at 1 in command order. For example, missing [2] means user.name is absent above. Keep your contract alongside your project for reproduction. Reports omit the URL, field names, headers and payload.
+
+For contributors, node --test test/api.test.mjs after npm run build exercises disposable Node.js and Python 3 servers. Install Python 3 for the test suite. CLI users only need Node.js for this command.
